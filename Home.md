@@ -27,12 +27,6 @@ Things Board
 1.1)¿Qué es?
 M5StickC es un mini controlador, dotado del procesador ESP32. Es una plataforma apta para el desarrollo de aplicaciones IoT, fácil de usar y de código abierto.
 
-
-1.2)¿Qué se puede hacer?
-Este pequeño bloque permite desarrollar sus ideas, estimular su creatividad y ayudarle con sus creaciones de prototipos de IoT en muy poco tiempo. M5Stack-C tiene una amplia familia de dispositivos conectables que le hacen adecuado para medir temperatura, humedad, presión, luz, ritmo cardíaco, huellas dactilares, etc., así como el control de dispositivos de salida como motores de cc, motores paso a paso, servomotores, LED RGB, etc. El dispositivo puede ser programado de modo gráfico con el software UniFlow o el IDE Arduino, pudiéndose comunicar vía WiFi con plataformas como MQTT y otras gestoras de datos IoT.
- 
-modelo usado: Version Basica 
-
 1.3) Características
 
 Alimentación:5V-5.5V @500mA
@@ -53,17 +47,17 @@ Imagen en Anexo
 *Una vez acabado el tutorial copiaremos [este documento de desarrollo](https://docs.google.com/document/d/1lLqQBVseK-u9Hf9trB93wI-ntNnm_BzgZO75gRIrCJE/edit) creado por ander.
 
 
-1.4) Inicio TUTORIAL 
+**1 Inicio TUTORIAL **
 
 1.0 Información básica de los pasos realizados para realizar el código del proyecto.
 
-1.1 M5STACK HARDWARE.
+**1.1 M5STACK HARDWARE.**
 
 En este documento explicaremos todo lo que tiene que ver con el M5STACK con nuestro proyecto ( módulos, programación, pruebas… ).
 El M5STACK está compuesto por módulos que se acoplan a su estructura principal, esto es algo importante ya que tenemos que tener en cuenta que para realizar algunas acciones extra nuestra M5STACK deberá tener algún módulo especial.
 Nosotros, por ejemplo, para utilizar unas librerías específicas para la comunicación de una tarjeta SIM con nuestra M5STACK tuvimos que utilizar un módulo NB-IoT.
 
-1.2 SOFTWARE M5STACK Y SENSORES.
+**1.2 SOFTWARE M5STACK Y SENSORES.**
 
 Nuestra forma de hacer el código entero del proyecto fue realizando un código funcional para cada sensor, un código para mandar a dormir el M5STACK, un código para la conexión wifi y un código para el PubSubClient.
 El primer código que hicimos fue el de wifi, este código consiste en realizar una conexión entre nuestro dispositivo y la red wifi, una vez realizada la conexión wifi el código hace que el M5STACK dotado con wifi se conecte a la web de HiveMQ iniciando sesion con un usuario. 
@@ -81,9 +75,7 @@ Todo funcionó correctamente, con el código que realizamos el M5STACK encendia 
 El código del sensor de pH que utilizamos fue el código de ejemplo que nos daba el fabricante para arduino, lo único que hicimos fue adaptarlo a nuestro M5STACK.
 
 
-2.0 Todos los códigos realizados para el proyecto.
-
-2.1 CÓDIGO CONECTARSE A INTERNET Y A HIVEMQ.
+**2.1 CÓDIGO CONECTARSE A INTERNET Y A HIVEMQ.**
 
 Este código nos permite poner nuestros datos para conectarnos a internet y a hiveMQ, el código también realiza el mandar mensajes y el recibir mensajes que se pueden ver en el monitor serie (como mensajes el código mandara números aleatorios de prueba ).
 
@@ -232,7 +224,7 @@ Aquí termina el código para la conexión wifi y de HiveMQ, aquí queremos agre
 https://www.luisllamas.es/enviar-y-recibir-mensajes-por-mqtt-con-arduino-y-la-libreria-pubsubclient/
 
 
-2.2 CÓDIGO SENSOR DE HUMEDAD.
+**2.2 CÓDIGO SENSOR DE HUMEDAD.**
 
 El código que vamos a ver a continuación es el que hace funcionar el sensor de humedad, este sensor estará conectado en el pin 36 de nuestro M5STACK y no precisará de ninguna librería para él, solo usaremos la librería del M5STACK.
 
@@ -299,7 +291,7 @@ void loop() {
 Para obtener información para realizar el código utilizamos Chat GPT, una herramienta muy buena a la hora de crear códigos pero recomendamos que reviséis el código que proporciona ya que no siempre funciona.
 
 
-2.3 SENSOR DE TEMPERATURA Y HUMEDAD DEL AIRE.
+**2.3 SENSOR DE TEMPERATURA Y HUMEDAD DEL AIRE.**
 
 Con este sensor hemos tenido un pequeño problema, la cosa es que este sensor llamado DHT11 al menos en nuestro caso las primeras 20-40 lecturas no las hace de forma correcta ya que necesita unas lecturas para calibrarse, por esa razón, en el código final hemos añadido un bucle para que este sensor recoja datos x veces en un lapso muy corto de tiempo para comenzar el codigo calibrando. 
 
@@ -353,7 +345,7 @@ delay(1200);
 }
 
 
-2.4 CÓDIGO ENCENDER Y APAGAR M5STACK
+**2.4 CÓDIGO ENCENDER Y APAGAR M5STACK**
 
 El código de sleep del M5STACK que vamos a poner aquí será el código de ejemplo que nos trae el M5STACK en arduino es una versión muy simple y fácil de configurar a nuestro gusto.
 Este código nosotros lo hemos cambiado para que despierte sin tener que pulsar el botón, esto es para que cuando quede instalado intente ahorrar la máxima batería posible entrando en periodos de dormir de incluso 1 hora. ( el código que vemos abajo es el que esta sin editar por nosotros ).
@@ -437,7 +429,7 @@ void loop() {
 }
 
 
-2.5 PRIMER CÓDIGO GRANDE FUNCIONAL
+**2.5 PRIMER CÓDIGO GRANDE FUNCIONAL**
 
 Este código fue el primer código que hicimos usando más de un sensor, usando la función de sleep con el M5STACK y usando la función de mandar la información a nuestro servidor de HiveMQ.
 
@@ -641,11 +633,11 @@ M5.Power.reset();
 Con todos estos códigos ya juntos y funcionando lo único que nos faltaria es terminar de configurar los 2 sensores que tenemos y realizar el código final con todos los sensores funcionando.
 
 
-3.0 Librerías que vamos a necesitar.
+**3.0 Librerías que vamos a necesitar.**
 
 Las librerías son un elemento que nos permite utilizar comandos adicionales a los “tradicionales” para poder configurar diferentes aparatos como pueden ser unos sensores ( como por ejemplo con el DHT11 ) o para poder usar funciones de escritura nuevas con comandos específicos nuevos ( como por ejemplo con el PubSubClient ):
 
-3.1 CÓMO INSTALAR LIBRERIAS.
+**3.1 CÓMO INSTALAR LIBRERIAS.**
 
 Es importante a la hora de programar saber como instalar las librerías ya que las usaremos constantemente.
 Las dos formas más comunes de instalar librerias serían las siguientes:
@@ -658,7 +650,7 @@ La otra forma para poder instalar las librerías sería directamente desde ardui
 Para descargar la librería desde arduino IDE lo único que tenemos que hacer es presionar en el icono de las librerías y buscar la que estamos buscando.
 
 
-3.2 LINKS DESCARGA LIBRERIAS UTILIZADAS ( 2.5 )
+**3.2 LINKS DESCARGA LIBRERIAS UTILIZADAS ( 2.5 )**
 
 Aquí vamos a proporcionar todas las librerías utilizadas en el código 2.5 de este documento, con todas estas librerías posteriormente podremos utilizar individualmente todos los códigos desde el 2.1 a 2.5 ya que utilizan las mismas librerías:
 
@@ -698,48 +690,16 @@ https://www.arduino.cc/reference/en/libraries/dht-sensor-library/
 
 # **[2] NB IOT]**
 
-2.1)¿Qué es ?
-NB-IoT (Narrowband IoT) es una tecnología de comunicación inalámbrica que se utiliza para conectar dispositivos IoT (Internet de las cosas) a una red móvil. Es una versión de la tecnología de comunicación IoT de baja potencia (LPWAN) y se enfoca en proporcionar una conectividad de baja velocidad y bajo consumo de energía para dispositivos IoT.
-
-NB-IoT utiliza un ancho de banda estrecho y un protocolo de comunicación específico para lograr una mayor eficiencia en el uso de la batería y un mayor alcance de transmisión de datos. Esto lo convierte en una opción ideal para dispositivos IoT que no requieren una gran cantidad de datos, como sensores, dispositivos de monitoreo y dispositivos de automatización.
-
-NB-IoT también es conocido por su capacidad de operar en ambientes con señal débil, lo que lo hace ideal para aplicaciones en áreas remotas o con difícil acceso.
-
-
-2.2)Características del NB IoT
+2.1)Características del NB IoT
 Algunas de las características del NB-IoT incluyen:
 
 Bajo consumo de energía: para que los dispositivos IoT tengan una duración de batería prolongada.
 Baja velocidad de transmisión de datos: para aplicaciones que no requieren una gran cantidad de datos.
 Mayor alcance de transmisión de datos: para aplicaciones en áreas remotas o con señal débil.
 Bajo coste: al comparar con otras tecnologías de conectividad IoT.
-2.3)¿Para qué sirve el NB IoT?
+
+**2.2)¿Para qué sirve el NB IoT?**
 NB-IoT (Narrowband IoT) sirve para conectar dispositivos IoT (Internet de las cosas) a una red móvil de manera eficiente. Esta tecnología de comunicación inalámbrica se enfoca en proporcionar una conectividad de baja velocidad y bajo consumo de energía para dispositivos IoT.
-
-El NB-IoT ofrece una mejor capacidad para llegar a ambientes interiores, incluso sótanos, gracias a su diseño específico para estos entornos. Además, su bajo consumo de energía permite duraciones de batería prolongadas, con una vida útil de más de 10 años.
-
-También cuenta con herramientas avanzadas de gestión de modos de operación, como la capacidad de poner el dispositivo en modo de espera entre transmisiones, modos de bajo consumo.
-
-2.4)Casos de uso recomendados
-
-Debido a las características anteriormente mencionadas, lo hace idóneo para determinados casos de uso e industrias:
-
-Monitoreo de activos: para monitorear el rendimiento de maquinaria y equipos, como turbinas eólicas, transformadores de energía, etc.
-Automatización de edificios: para automatizar sistemas de iluminación, ventilación y calefacción en edificios y hogares inteligentes.
-Agricultura de precisión: para monitorear el clima, la humedad, la calidad del suelo y el crecimiento de cultivos.
-Transporte: para monitorear el rendimiento de vehículos, rastrear la ubicación de flotas y optimizar la eficiencia de los vehículos.
-Monitoreo de la salud: para monitorear la salud de pacientes crónicos, como pacientes con enfermedad cardíaca, diabetes, etc.
-En resumen, el NB-IoT es utilizado para conectar dispositivos IoT que no requieren una gran cantidad de datos, permitiendo una mayor eficiencia en el uso de la batería y un mayor alcance de transmisión de datos. Es una opción ideal para aplicaciones en áreas remotas o con difícil acceso y para aplicaciones que requieren bajo consumo de energía.y una rápida capacidad de reconexión
-2.5)Diferencias entre el NB IoT y LTE-M
-La diferencia principal entre NB-IoT y LTE-M es la tecnología de conectividad que utilizan. NB-IoT es una tecnología de conectividad de banda estrecha mientras que el LTE-M es una tecnología de conectividad de banda ancha.
-
-Otra diferencia importante es que NB-IoT es una tecnología de conectividad de baja velocidad y bajo consumo de energía, mientras que LTE-M es una tecnología de conectividad de velocidad y consumo de energía media. Esto significa que NB-IoT es más adecuado para aplicaciones de IoT que requieren una conectividad de baja velocidad y bajo consumo de energía, mientras que LTE-M es más adecuado para aplicaciones de IoT que requieren una conectividad de velocidad y consumo de energía medios.
-
-Además, NB-IoT tiene un mayor alcance de transmisión de datos en comparación con LTE-M, esto se debe a que NB-IoT utiliza una banda estrecha del espectro de radio, lo que permite una mayor eficiencia en el uso de la batería y un mayor alcance de transmisión de datos. Por otro lado, LTE-M utiliza una banda ancha de espectro de radio, lo que permite una mayor velocidad de transmisión de datos pero con un menor alcance.
-
-En resumen, las principales diferencias entre NB-IoT y LTE-M son la tecnología de conectividad que utilizan, la velocidad y el consumo de energía, y el alcance de transmisión de datos.
-
-
 
 
 *FALTA LA TARJETA NANOSIM PARA EMPEZAR A TESTEAR.
@@ -751,7 +711,7 @@ En resumen, las principales diferencias entre NB-IoT y LTE-M son la tecnología 
 
 La Raspberry Pi 5 es una nueva versión que ofrece un rendimiento y conectividad mejorados en comparación con sus predecesoras. Es una excelente alternativa para proyectos que requieren de mayor potencia gráfica, así como de procesamiento y almacenamiento.
 
-3.1)Características técnicas de la Raspberry Pi 5
+**3.1)Características técnicas de la Raspberry Pi 5**
 CPU Arm Cortex-A76 de 64 bits y cuatro núcleos a 2.4 GHz
 GPU VideoCore VII, compatible con OpenGL ES 3.1, Vulkan 1.2
 Salida de pantalla HDMI dual 4Kp60
@@ -769,7 +729,7 @@ Reloj en tiempo real
 Botón de encendido
 Lo primero que hicimos fue instalar UBUNTU 23.10 en la raspberry, haciendo unos pasos previos.
 
-3.2) Inicio TUTORIAL
+**3.2) Inicio TUTORIAL**
 
 INSTALACIÓN UBUNTU
 
@@ -782,70 +742,39 @@ En el primer arranque poniendo las credenciales de login del WIFI, actualizamos 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # **[4] NODE RED & BROKER MQTT &  HIVE MQ] **
 
 
 Una vez lista la Raspberry , pasamos a instalar una serie de servicios en ella. En primer lugar NODE RED, después instalaremos el Broker MQTT, y por último crearemos e implementaremos HIVE MQ que hará la función de Servidor.
 
-Node Red          (Para visualizar y gestionar esta parte de comunicación)
-Broker MQTT    (Es el servidor que gestiona los mensajes) 
-Hive MQ             (Plataforma de mensajería basada en el protocolo MQTT)
+**Node Red  **        (Para visualizar y gestionar esta parte de comunicación)
+**Broker MQTT    **(Es el servidor que gestiona los mensajes) 
+**Hive MQ   **          (Plataforma de mensajería basada en el protocolo MQTT)
 
-4.1) Inicio TUTORIAL
+**4.1) Inicio TUTORIAL**
 
-4.1.1) INSTALACIÓN NODE RED
+**4.1) INSTALACIÓN NODE RED**
 
 ¿ Qué es y para qué sirve ?
 
 Node-RED es una herramienta visual de programación de código abierto que facilita la creación de flujos de trabajo (flows) para la automatización de tareas y el intercambio de datos entre diferentes servicios y dispositivos. Aquí tienes una explicación sencillo.
 
 
+**Cómo instalar y configurar Node-RED en Ubuntu 20.04**
 
 
-
-
-
-Cómo instalar y configurar Node-RED en Ubuntu 20.04
-
-
-Paso 1: Actualizar el sistema
+**Paso 1: Actualizar el sistema**
 Antes de comenzar, es una buena idea actualizar su sistema. Abra una terminal y escriba el siguiente comando:
 
 sudo apt update && sudo apt upgrade
-Paso 2: Instalar Node.jsa
+
+**Paso 2: Instalar Node.jsa**
 Node-RED requiere Node.js para funcionar. Escriba el siguiente comando para instalar Node.js:
 sudo apt install nodejs
 Verifique la versión de Node.js instalada con el comando:
 node -v
 
-Paso 3: Instalar Node-RED
-
+**Paso 3: Instalar Node-RED**
 Una vez que Node.js está instalado, puede instalar Node-RED usando el comando Node Package Manager (NPM). Escribe el siguiente comando:
 
 sudo npm install -g --unsafe-perm node-red
@@ -853,26 +782,24 @@ Este comando instalará Node-RED globalmente y le permitirá acceder a él desde
 
 
 
-Paso 4: Inicie Node-RED
+**Paso 4: Inicie Node-RED**
 Para iniciar Node-RED, escriba el comando:
 node-red
 Este comando iniciará la interfaz web de Node-RED, accesible a través de su navegador en http://localhost:1880/.
 
-
 Después creamos una cuenta en HIVE MQ para crear nuestro servidor del proyecto.
 
 
-4.2) INSTALACIÓN BROKER MOSQUITO
+**4.2) INSTALACIÓN BROKER MOSQUITO**
 
-
-Es realmente muy sencillo tanto de instalar como de utilizar pero por si todavía no conoces MQTT, haremos un repaso breve de qué es y cómo funciona.
-¿Qué es MQTT?
 El protocolo MQTT (también conocido como "Mosquitto") es un protocolo de mensajería ligero y eficiente diseñado para la comunicación entre dispositivos en redes con ancho de banda limitado o conexiones inestables.
-Protocolo de Comunicación:
+
+**Protocolo de Comunicación:**
 MQTT es un protocolo de comunicación que permite que diferentes dispositivos se envíen mensajes entre sí de manera eficiente y rápida.
 Modelo Cliente-Servidor:
 Utiliza un modelo cliente-servidor donde los dispositivos pueden ser tanto productores como consumidores de mensajes. Hay un componente central llamado "broker MQTT" que facilita la comunicación entre los dispositivos.
-Publicar y Suscribir:
+
+**Publicar y Suscribir:**
 La característica principal de MQTT es el modelo de "publicar" y "suscribir". Un dispositivo puede "publicar" mensajes en un "tema" específico, y otros dispositivos pueden suscribirse a ese tema para recibir esos mensajes.
 Topicos (Temas):
 Los "temas" son como canales de comunicación. Los dispositivos se conectan a un tema específico para enviar o recibir mensajes. Los mensajes se envían a un tema y cualquier dispositivo que esté suscrito a ese tema recibe el mensaje.
@@ -890,23 +817,24 @@ Esquema básico de un sistema MQTT (créditos: IBM)
 
 
 
-Cómo instalar y configurar Broker  Mosquitto
+**Cómo instalar y configurar Broker  Mosquitto**
 
-
-El Broker MQTT más popular es [Mosquitto](https://github.com/eclipse/mosquitto). Es un Broker MQTT Open Source que fue creado por la Eclipse Foundation  y es distribuido bajo licencia EPL/EDL. Además es compatible con Windows, Linux y Mac, por lo tanto podremos instalarlo en prácticamente cualquier sitio.
 Como en nuestro caso lo que queremos es instalar Mosquitto MQTT en nuestra Raspberry Pi, abrimos una consola y primero nos aseguramos de que tenemos todos los paquetes actualizados.
-sudo apt update
-sudo apt upgrade
+**sudo apt update**
+**sudo apt upgrade**
+
 Un vez hecho esto, pasamos a instalar Mosquitto
-sudo apt-get install mosquitto mosquitto-clients
+**sudo apt-get install mosquitto mosquitto-clients**
+
 Aquí se descargan los paquetes y dependencias necesarias y ya lo tendremos instalado. Ahora veamos cómo podemos probar su correcto funcionamiento antes de entrar de lleno con Node-Red.
-Cómo probar Mosquitto MQTT
 
+**Cómo probar Mosquitto MQTT**
 
-Lo primero que vamos a hacer es abrir dos consolas SSH al mismo tiempo y que estén ambas logeadas en nuestro servidor de Raspberry Pi. Esto es por que necesitamos similar por un lado un dispositivo que publica datos y otro dispositivos que se suscriben a esos datos.
+Lo primero que vamos a hacer es abrir dos consolas SSH al mismo tiempo y que estén ambas logeadas en nuestro servidor de Raspberry Pi. 
+Esto es por que necesitamos similar por un lado un dispositivo que publica datos y otro dispositivos que se suscriben a esos datos.
 El broker Mosquitto proporciona dos herramientas para eso llamadas mosquitto_pub y mosquitto _sub que usaremos precisamente para eso.
 El la primera consola inicializamos un suscriptor, que escuchará los mensajes publicados en un topic:
-mosquitto sub -d -h localhost -p 1883 -t "casa/prueba"
+**mosquitto sub -d -h localhost -p 1883 -t "casa/prueba"**
 
 
 Lo parámetro necesarios son muy simples:
@@ -917,27 +845,18 @@ Lo parámetro necesarios son muy simples:
 
 El topic es la parte más fundamental y no es necesario darla de alta en ningún sitio. Solamente indicarla. Si no existe, o más bien si nadie publica en ella, lo peor que puede pasar es que el suscriptor nunca recibirá mensajes de nadie.
 Es muy recomendable organizar los topics en forma de árbol, especialmente si vas a tener muchos dispositivos ya que de esa forma quedará todo mucho más claro.
-Imagínate que pones sensores de temperatura en toda tu casa. Una forma de organizar los topics sería por ejemplo:
-casa/salon/temp
-casa/habitacion/juan/temp
-casa/habitacion/pedro/temp
-casa/cocina/temp
-casa/bano/temp
-Esta forma de estructurar los topics permite por un lado, tener todo muy claro a nivel de estructura, pero por otro lado permite hacer cosas muy interesantes como utilizar comodines o "wildcard".
-Por supuesto un suscriptor puede leer los valores publicado en un determinado topic, como por ejemplo, leer la temperatura de la habitación de pedro tal que así:
-casa/habitacion/pedro/temp
-Pero también podemos leer todas las actualizaciones de temperatura de todas las habitaciones usando "#"
-casa/habitacion/#/temp
+
 Cualquier cliente que se suscriba a este topic recibirá los valores de temperatura de todas las habitaciones. Como ves, si organizas bien tu árbol de topics, es mucho más sencillo hacer cosas así.
+
 Ahora volvamos a nuestro ejemplo y en la segunda consola, vamos a crear o "publicar" un mensaje a nuestro topic "casa/prueba" y lo hacemos usando el comando mosquitto _pub:
-mosquitto_pub -d -h localhost -p 1883 -t "casa/prueba" -m "Esto es un mensaje de prueba!"
-Copy
+**mosquitto_pub -d -h localhost -p 1883 -t "casa/prueba" -m "Esto es un mensaje de prueba!"**
+
 Los parámetros utilizados son básicamente los mismos que ya hemos visto con mosquitto _sub, salvo que ahora tenemos uno más:
 -m "mensaje": Define el mensaje a enviar
 Con esto se enviará el mensaje al broker y a su vez lo recibirán todos los dispositivos suscritos al topic, como la primera consola que dejaste abierta antes y lo mostrará tal que así:
 
 Fichero de configuración de Mosquitto
-Para comprobar que esta okey, y como casi todo en un entorno Linux, tenemos disponible un fichero de configuración que está localizado en /etc/mosquitto/mosquitto.conf
+Para comprobar que esta okey, y como casi todo en un entorno Linux, tenemos disponible un fichero de configuración que está localizado en **/etc/mosquitto/mosquitto.conf**
 Ese fichero guarda toda la configuración del servidor Broker Mosquitto y podremos ajustar los parámetros a nuestro gusto. 
 
 
@@ -945,16 +864,15 @@ Ese fichero guarda toda la configuración del servidor Broker Mosquitto y podrem
 
 
 
-4.3)HiveMQ
+**4.3)HiveMQ**
 
 Es un broker de mensajes que implementa el protocolo MQTT muy usado en aplicaciones de Internet Of Things(IoT). 
 
-
-HiveMQ nos da dos posibilidades : 
+**HiveMQ nos da dos posibilidades : **
 1ª la primera crea un servidor público , y que la información sea pública 
- 2ª la otra es que el servidor sea siendo público , pero la información privada , eso lo hacemos creando un usuario y contraseña en la opción “access management” luego  añadimos nuestro usuario en “web client” , nos suscribimos a un topic , el mismo que tiene que estar en código arduino , ya en el node red , en nuestro topic tenemos que ir a seguridad y poner nuestro usuario y contraseña , el mismo que creamos en el access management y web client , con eso ya podemos recibir datos que nos llegue en el M5 STACK y visualizarlo en el nodo red.
+2ª la otra es que el servidor sea siendo público , pero la información privada , eso lo hacemos creando un usuario y contraseña en la opción “access management” luego  añadimos nuestro usuario en “web client” , nos suscribimos a un topic , el mismo que tiene que estar en código arduino , ya en el node red , en nuestro topic tenemos que ir a seguridad y poner nuestro usuario y contraseña , el mismo que creamos en el access management y web client , con eso ya podemos recibir datos que nos llegue en el M5 STACK y visualizarlo en el nodo red.
 
-4.4)¿Qué es un bróker de mensajería?
+**4.4)¿Qué es un bróker de mensajería?**
 
 Con un bróker de mensajería, la aplicación fuente (productor) envía un mensaje a un proceso del servidor que podrá proporcionar clasificación de datos, ruteo, traducción de mensajes, persistencia y entrega a todos los respectivos destinatarios (consumidores).
 
@@ -963,58 +881,51 @@ El bróker de mensajería generalmente proporciona todo el manejo del estado y e
 
 Existen dos formas básicas de comunicación con un bróker de mensajería:
 
-Publicar y suscribir (temas)
-Punto a punto (colas)
+**Publicar y suscribir (temas)**
+**Punto a punto (colas)**
 
 
-4.5)Publicar y suscribir mensajes
+**4.5)Publicar y suscribir mensajes**
 En un sistema de mensajería de publicación y suscripción, los productores envían mensajes sobre un tema. En este modelo, el productor se conoce como publicador y el consumidor se conoce como suscriptor. Uno o varios publicadores pueden publicar sobre el mismo tema, y muchos suscriptores pueden recibir un mensaje de uno o varios publicadores. 
 
 Los suscriptores se suscriben a temas y todos los mensajes publicados sobre el tema son recibidos por todos los suscriptores sobre el tema. Este modelo proporciona una entrega simple impulsada por el interés en función de los temas a los que se suscriben las aplicaciones.
-4.6)Comunicación punto a punto
+
+**4.6)Comunicación punto a punto**
 Las comunicaciones punto a punto en su forma más simple tienen un productor y un consumidor. Este estilo de mensajería generalmente utiliza una cola para almacenar los mensajes enviados por el productor hasta que el consumidor las reciba. 
 El productor de mensajes envía el mensaje a la cola; el consumidor de mensajes recupera los mensajes de la cola y envía una confirmación de que se recibió el mensaje. 
 
-4.7)Puertos 1883  y 8880
+**4.7)Puertos 1883  y 8880**
 Este contenedor nos mapea dos puertos, el 1883 que es el estándar de MQTT y el que se va a usar para publicar y suscribirse a 'topics' y el puerto 8080 donde HiveMQ provee de un 'dashboard' donde monitorizar el servidor(El user/password don admin/hivemq).
 
 
 
 # **[5] THINGSBOARD]**
 
-
-
-5.1) ¿Qué es? 
+**5.1) ¿Qué es? **
 ThingsBoard es una plataforma de código abierto para el desarrollo de soluciones de Internet de las cosas (IoT). Proporciona herramientas y servicios que permiten la conexión, recopilación, visualización y análisis de datos provenientes de dispositivos IoT. 
-5.2) Características
+
+**5.2) Características**
 Algunas características clave de Things Board incluyen:
-- Gestión de Dispositivos: Permite registrar, rastrear y gestionar dispositivos IoT de manera eficiente.
 
+- **Gestión de Dispositivos:** Permite registrar, rastrear y gestionar dispositivos IoT de manera eficiente.
 
-- Conectividad: Ofrece soporte para varios protocolos de comunicación como MQTT, CoAP, HTTP y otros, facilitando la integración de dispositivos IoT.
+- **Conectividad:** Ofrece soporte para varios protocolos de comunicación como MQTT, CoAP, HTTP y otros, facilitando la integración de dispositivos IoT.
 Almacenamiento y Visualización de Datos: Almacena datos de dispositivos y proporciona interfaces gráficas para visualizar y analizar estos datos. Puedes crear dashboards personalizados para monitorizar y controlar dispositivos.
 
+- **Reglas y Automatización:** Permite definir reglas y lógica de negocio para automatizar acciones basadas en eventos o condiciones específicas.
 
-- Reglas y Automatización: Permite definir reglas y lógica de negocio para automatizar acciones basadas en eventos o condiciones específicas.
-
-
-- Seguridad: Incorpora funciones de seguridad, como autenticación de dispositivos, control de acceso y cifrado de datos, para garantizar la protección de la información sensible.
+- **Seguridad: **Incorpora funciones de seguridad, como autenticación de dispositivos, control de acceso y cifrado de datos, para garantizar la protección de la información sensible.
 - Escalabilidad: Puede escalar para gestionar grandes flotas de dispositivos IoT y grandes volúmenes de datos.
 
+- **APIs y Extensiones:** Ofrece APIs que facilitan la integración con otras aplicaciones y servicios. También permite la creación de extensiones para personalizar y ampliar las funcionalidades.
 
-- APIs y Extensiones: Ofrece APIs que facilitan la integración con otras aplicaciones y servicios. También permite la creación de extensiones para personalizar y ampliar las funcionalidades.
+- **Licencia de Código Abierto:** Things Board se distribuye bajo la licencia de código abierto Apache 2.0, lo que significa que puedes acceder al código fuente, modificarlo y distribuirlo de acuerdo con los términos de esa licencia.
 
-
-- Licencia de Código Abierto: Things Board se distribuye bajo la licencia de código abierto Apache 2.0, lo que significa que puedes acceder al código fuente, modificarlo y distribuirlo de acuerdo con los términos de esa licencia.
-5.3) Inicio TUTORIAL
+**5.3) Inicio TUTORIAL**
  B R Y A N  empieza aqui
 
 
-
-
-
-
-[6] PROBLEMAS Y SOLUCIONES]
+**[6] PROBLEMAS Y SOLUCIONES]**
 
 1er problema
 
