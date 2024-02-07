@@ -22,7 +22,7 @@ Things Board
 
 # **[1] M5STACK]**
 
-![](https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.luisllamas.es%2Freview-m5stack%2F&psig=AOvVaw39vZceMwX0m03n5vCvIBBs&ust=1707383744493000&source=images&cd=vfe&opi=89978449&ved=0CBIQjRxqFwoTCIiy453ymIQDFQAAAAAdAAAAABAI)
+![](https://drive.google.com/file/d/1yDB7nKcAev1erzRNM3UoObeAX5nJPDKN/view?usp=drive_link)
 
 1.1)¿Qué es?
 M5StickC es un mini controlador, dotado del procesador ESP32. Es una plataforma apta para el desarrollo de aplicaciones IoT, fácil de usar y de código abierto.
