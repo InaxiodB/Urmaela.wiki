@@ -19,8 +19,8 @@ SOFTWARE
 Node-red
 HiveMq
 Things Board
-____** **____
-____**[1] M5STACK]**____
+________
+____**[1] M5STACK]**_____________
 
 
 1.1)¿Qué es?
@@ -695,7 +695,7 @@ https://www.arduino.cc/reference/en/libraries/dht-sensor-library/
 
 
 
-[2] NB IOT]
+_________________**[2] NB IOT]**________________
 
 2.1)¿Qué es ?
 NB-IoT (Narrowband IoT) es una tecnología de comunicación inalámbrica que se utiliza para conectar dispositivos IoT (Internet de las cosas) a una red móvil. Es una versión de la tecnología de comunicación IoT de baja potencia (LPWAN) y se enfoca en proporcionar una conectividad de baja velocidad y bajo consumo de energía para dispositivos IoT.
