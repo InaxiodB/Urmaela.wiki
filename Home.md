@@ -707,7 +707,7 @@ NB-IoT (Narrowband IoT) sirve para conectar dispositivos IoT (Internet de las co
 
 # **[3] RASPBERRY]**
 
-
+![](https://drive.google.com/file/d/1UXL4TDReaSRQfXhOxD1KjaOJSBvK6q6U/view?usp=drive_link)
 
 La Raspberry Pi 5 es una nueva versión que ofrece un rendimiento y conectividad mejorados en comparación con sus predecesoras. Es una excelente alternativa para proyectos que requieren de mayor potencia gráfica, así como de procesamiento y almacenamiento.
 
