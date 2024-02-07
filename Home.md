@@ -24,10 +24,10 @@ Things Board
 
 ![](https://drive.google.com/file/d/1yDB7nKcAev1erzRNM3UoObeAX5nJPDKN/view?usp=drive_link)
 
-1.1)¿Qué es?
+**1.1)¿Qué es?**
 M5StickC es un mini controlador, dotado del procesador ESP32. Es una plataforma apta para el desarrollo de aplicaciones IoT, fácil de usar y de código abierto.
 
-1.3) Características
+**1.2) Características**
 
 Alimentación:5V-5.5V @500mA
 Interface:SPIx1, I2C(GROVE)x1, Uartx2, IISx1, TFx1
