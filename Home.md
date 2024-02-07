@@ -19,9 +19,10 @@ SOFTWARE
 Node-red
 HiveMq
 Things Board
-# ________
-# ____**[1] M5STACK]**_____________
 
+# **[1] M5STACK]**
+
+![](https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.luisllamas.es%2Freview-m5stack%2F&psig=AOvVaw39vZceMwX0m03n5vCvIBBs&ust=1707383744493000&source=images&cd=vfe&opi=89978449&ved=0CBIQjRxqFwoTCIiy453ymIQDFQAAAAAdAAAAABAI)
 
 1.1)¿Qué es?
 M5StickC es un mini controlador, dotado del procesador ESP32. Es una plataforma apta para el desarrollo de aplicaciones IoT, fácil de usar y de código abierto.
@@ -695,7 +696,7 @@ https://www.arduino.cc/reference/en/libraries/dht-sensor-library/
 
 
 
-_________________**[2] NB IOT]**________________
+# **[2] NB IOT]**
 
 2.1)¿Qué es ?
 NB-IoT (Narrowband IoT) es una tecnología de comunicación inalámbrica que se utiliza para conectar dispositivos IoT (Internet de las cosas) a una red móvil. Es una versión de la tecnología de comunicación IoT de baja potencia (LPWAN) y se enfoca en proporcionar una conectividad de baja velocidad y bajo consumo de energía para dispositivos IoT.
@@ -744,7 +745,7 @@ En resumen, las principales diferencias entre NB-IoT y LTE-M son la tecnología 
 *FALTA LA TARJETA NANOSIM PARA EMPEZAR A TESTEAR.
 
 
-[3] RASPBERRY]
+# **[3] RASPBERRY]**
 
 
 
@@ -807,7 +808,7 @@ En el primer arranque poniendo las credenciales de login del WIFI, actualizamos 
 
 
 
-[4] NODE RED & BROKER MQTT &  HIVE MQ] 
+# **[4] NODE RED & BROKER MQTT &  HIVE MQ] **
 
 
 Una vez lista la Raspberry , pasamos a instalar una serie de servicios en ella. En primer lugar NODE RED, después instalaremos el Broker MQTT, y por último crearemos e implementaremos HIVE MQ que hará la función de Servidor.
