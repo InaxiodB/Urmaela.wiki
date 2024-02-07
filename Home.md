@@ -980,7 +980,7 @@ Este contenedor nos mapea dos puertos, el 1883 que es el estándar de MQTT y el 
 
 
 
-[5] THINGSBOARD]
+# **[5] THINGSBOARD]**
 
 
 
