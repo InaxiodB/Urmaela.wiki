@@ -86,27 +86,14 @@ El código del sensor de pH que utilizamos fue el código de ejemplo que nos dab
 Este código nos permite poner nuestros datos para conectarnos a internet y a hiveMQ, el código también realiza el mandar mensajes y el recibir mensajes que se pueden ver en el monitor serie (como mensajes el código mandara números aleatorios de prueba ).
 
 Las librerías que utilizaremos:
-`#include <WiFi.h>    `
-`#include <PubSubClient.h>   `
-`#include <WiFiClientSecure.h> `
-`#include <cstring> `
 
 ![image](https://github.com/InaxiodB/Urmaela/assets/159003695/3dbdcb34-9d6f-44dd-a6d0-0c14d9a73382)
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/0ff62ba8-d30d-46b0-bb94-02c9cce36b0b)
 
 
 La parte para conectarnos a HiveMQ y wifi:
-`const char* ssid = "ZYXEL 1";    // nuestro wifi`
-`const char* password = "123456789";  //contraseña wifi`
-`long randomNumber; `
-`long lastMsg = 0;  `
-`char msg[50];`
-`int value = 0;`
-`int aleatorio = 0;`
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/5a054b59-ed76-4ebf-a3ab-455864355396)
 
-`const char* mqtt_server = "900b3f397cb946f3906cd7107bd93e1a.s2.eu.hivemq.cloud";`
-`const int mqtt_port = 8883; // nuestra ip de server.`
-`const char* mqtt_username = "urmaela"; // name de usuario `
-`const char* mqtt_password = "urmaela12";  //contraseña.`
 
 **Necesidad de un certificado:** Por alguna extraña razón en una de las webs donde encontramos información de códigos parecidos tenían puesto en el codigo un certificado para poder usar unos comandos, por alguna razón lo necesitamos añadir en el código para que todo funcione correctamente:
 
@@ -146,88 +133,19 @@ static const char* root_ca PROGMEM = R"EOF(
 
 La siguiente parte son básicamente funciones que hemos añadido para que realice las tareas que queremos:
 
-`WiFiClientSecure espClient;`
-`PubSubClient client(espClient);`
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/24ee2744-f3ce-4437-ac8f-cc9565cd1434)
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/7fbdb15a-1ddd-485c-a1b4-6fdb7f92333d)
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/40468822-741c-45c3-a125-984078749388)
 
 
-`void setup_wifi() {`
-  `delay(10);`
-  `Serial.println();`
-  `Serial.print("Connecting to ");`
-  `Serial.println(ssid);`
-  `WiFi.begin(ssid, password);`
-  `while (WiFi.status() != WL_CONNECTED) {`
-    `delay(500);`
-    `Serial.print(".");`
-  `}`
-  `Serial.println("");`
-  `Serial.println("WiFi connected");`
-  `Serial.println("IP address: ");`
-  `Serial.println(WiFi.localIP());`
-`}`
 
-
-`void callback(char* topic, byte* payload, unsigned int length) {`
-  `Serial.print("Mensaje recibido en el canal: ");`
-  `Serial.println(topic);`
-  `String content = "";`
-    `for (size_t i = 0; i < length; i++)`
-    `{`
-        `content.concat((char)payload[i]);`
-    `}`
-    `Serial.print(content);`
-    `Serial.println();`
-`}`
-`void reconnect() {`
-  `while (!client.connected()) {`
-    `Serial.print("Attempting MQTT connection...");`
-    `if (client.connect("ESP32Client", mqtt_username, mqtt_password)) {`
-      `Serial.println("connected");`
-    `} else {`
-      `Serial.print("failed, rc=");`
-      `Serial.print(client.state());`
-      `Serial.println(" try again in 2 seconds");`
-      `delay(2000);`
-    `}`
-  `}`
-`}`
-`void setup() {`
-  `Serial.begin(9600);`
-  `setup_wifi();`
-  `espClient.setCACert(root_ca);`
-  `client.setServer(mqtt_server, mqtt_port);`
-  `client.subscribe("MEZUA");`
-  `client.setCallback(callback);`
-`}`
-`void loop() {`
-
-
-   `randomNumber = random(1,100);`
- `if(aleatorio == 0){`
- `client.publish("M5STACK", msg);`
- `sprintf(msg, "%ld", randomNumber);  `
-
-
-`aleatorio ++;`
- `}`
-`if(aleatorio >= 1){`
-  `Serial.println(msg);`
-   `aleatorio = 0;`
-`}`
-  `if (!client.connected()) {`
-    `reconnect();`
-  `}`
-  `client.loop();`
- `// client.publish("M5STACK", "MENSAJE DE PRUEBA");`
-    `client.subscribe("MEZUA");`
-`delay(7000);`
-`}`
 
 
 Aquí termina el código para la conexión wifi y de HiveMQ, aquí queremos agregar una página web que ha sido vital para lograr realizar el código:
 ( Más abajo en la bibliografía encontramos también este enlace ). 
 
-https://www.luisllamas.es/enviar-y-recibir-mensajes-por-mqtt-con-arduino-y-la-libreria-pubsubclient/
+[ https://www.luisllamas.es/enviar-y-recibir-mensajes-por-mqtt-con-arduino-y-la-libreria-pubsubclient/]( https://www.luisllamas.es/enviar-y-recibir-mensajes-por-mqtt-con-arduino-y-la-libreria-pubsubclient/)
+
 
 *******************************************************************************
 
@@ -235,48 +153,17 @@ https://www.luisllamas.es/enviar-y-recibir-mensajes-por-mqtt-con-arduino-y-la-li
 
 El código que vamos a ver a continuación es el que hace funcionar el sensor de humedad, este sensor estará conectado en el pin 36 de nuestro M5STACK y no precisará de ninguna librería para él, solo usaremos la librería del M5STACK.
 
-Para empezar el código añadimos la librería del M5STACK y añadimos el pin del sensor:
+**Para empezar el código añadimos la librería del M5STACK y añadimos el pin del sensor:**
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/6b698d50-39ac-4b2d-8d8c-d8c0cdbb1930)
 
-`#include <M5Stack.h>`
+**Seguiremos añadiendo el Void Setup:**
 
-`const int humsueloPin = 36;  // Puedes cambiarlo según la conexión física y los pines disponibles`
-`int valHumsuelo;`
-
-Seguiremos añadiendo el Void Setup:
-
-`void setup() {`
-  `M5.begin();`
-  `Serial.begin(115200);`
-  `pinMode(humsueloPin, INPUT);`
-
-  `M5.Lcd.begin();`
-  `M5.Lcd.fillScreen(BLACK);`
-`}`
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/74291099-3af6-43cf-a472-a4ba05900c01)
 
 Y terminaremos con el Void Loop, aquí, en este apartado tenemos una línea en especial que quizás tengas que cambiar dependiendo del sensor que estés utilizando, es linea funciona añadiendo en orden el valor analogico minimo del sensor, el valor analogico maximo del sensor, el número mínimo que mostrar, el número máximo que puede mostrar:
 
-`void loop() {`
-  `// Leer valor del sensor`
-  `int sensorValue = analogRead(humsueloPin);`
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/41022162-6b98-4990-836c-eaab39f33ca1)
 
-  `// Convertir valor en porcentaje (ajustar según la calibración del sensor)`
-  `valHumsuelo = map(sensorValue, 0, 4075, 0, 100);  // Ajusta estos valores según tu calibración`
-
-  `// Mostrar valor en la pantalla del M5STACK`
-  `M5.Lcd.setTextSize(2);`
-  `M5.Lcd.setTextColor(WHITE);`
-  `M5.Lcd.setCursor(10, 10);`
-  `M5.Lcd.printf("Humedad del suelo: %d %%", valHumsuelo);`
-
-  `// Imprimir valor en el Monitor Serial (opcional)`
-  `Serial.print("Valor del sensor: ");`
-  `Serial.println(sensorValue);`
-  `Serial.print("Humedad del suelo: ");`
-  `Serial.print(valHumsuelo);`
-  `Serial.println(" %");`
-
-  `delay(1000);  // Espera 1 segundo antes de la próxima lectura`
-`}`
 Para obtener información para realizar el código utilizamos Chat GPT, una herramienta muy buena a la hora de crear códigos pero recomendamos que reviséis el código que proporciona ya que no siempre funciona.
 
 *******************************************************************************
@@ -293,47 +180,18 @@ Podemos descargar la libreria aqui:
 
 
 Comenzaremos el código añadiendo precisamente las librerías del DHT11 y del M5STACK:
-`#include <M5Stack.h>`
-`#include <DHT.h>`
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/be656bde-5e7b-4062-82f8-437907ae4982)
 
 Continuaremos el código añadiendo una línea en la que asignaremos el pin de nuestro sensor y el tipo de sensor del que se trata ( DHT11 ):
-`#define DHT_PIN 22  // Conecta el pin de datos del DHT11 a este pin`
-`DHT dht(DHT_PIN, DHT11);`
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/4003b812-b309-45f9-99bd-2149ea1d0f4a)
 
 Una vez tengamos lo anterior preparado comenzaremos con el void setup:
-`void setup() {`
-  `M5.begin();`
-  `Serial.begin(115200);`
-  `dht.begin();`
-  `M5.Lcd.begin();`
-  `M5.Lcd.fillScreen(BLACK);`
-`}`
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/57f9851b-4a31-4dc7-aa00-288cef1d0419)
 
 Terminaremos añadiendo el void loop al codigo utilizando el dht.read para leer los datos de humedad y temperatura con nuestro sensor:
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/922a0cbb-d36f-404f-b5c8-c70b7b1990b7)
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/48c778d7-fb21-442c-a04d-45cdf36cf306)
 
-
-`void loop() {`
-  `// Leer la temperatura y la humedad`
-  `float temperatura = dht.readTemperature();`
-  `float humedad = dht.readHumidity();`
-
-
-  `// Mostrar los datos en la pantalla del M5STACK`
-  `M5.Lcd.setTextSize(2);`
-  `M5.Lcd.setTextColor(WHITE);`
-  `M5.Lcd.setCursor(10, 10);`
-  `M5.Lcd.printf("Temperatura: %.1f C", temperatura);`
-  `M5.Lcd.setCursor(10, 40);`
-  `M5.Lcd.printf("Humedad: %.1f %%", humedad);`
-  `// Imprimir los datos en el Monitor Serial (opcional)`
-  `Serial.print("Temperatura: ");`
-  `Serial.print(temperatura);`
-  `Serial.println(" C");`
-  `Serial.print("Humedad: ");`
-  `Serial.print(humedad);`
-  `Serial.println(" %");`
-`delay(1200);`
-`}`
 
 *******************************************************************************
 
@@ -341,64 +199,10 @@ Terminaremos añadiendo el void loop al codigo utilizando el dht.read para leer 
 
 El código de sleep del M5STACK que vamos a poner aquí será el código de ejemplo que nos trae el M5STACK en arduino es una versión muy simple y fácil de configurar a nuestro gusto.
 Este código nosotros lo hemos cambiado para que despierte sin tener que pulsar el botón, esto es para que cuando quede instalado intente ahorrar la máxima batería posible entrando en periodos de dormir de incluso 1 hora. ( el código que vemos abajo es el que esta sin editar por nosotros ).
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/82763cc2-2a30-43c5-9ead-3a56d6f8184d)
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/7c5a5f01-6c9d-49af-ba31-3b2885e26aaf)
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/e3cb4282-519d-4574-9015-4ff227fff5a2)
 
-/*
-*******************************************************************************
-*******************************************************************************
-*/
-`#include <M5Stack.h>`
-`void setup() {`
-    `M5.begin();        // Init M5Core.  初始化 M5Core`
-    `M5.Power.begin();  // Init Power module.  初始化电源模块`
-    `M5.Power.setWakeupButton(BUTTON_A_PIN);  // Set the screen wake-up button to`
-                                             `// A.  将屏幕唤醒的按键设置为A`
-    `M5.Lcd.setBrightness(`
-        `200);  // Set the screen brightness to 200 nits.  设置屏幕亮度为200尼特`
-    `M5.lcd.setTextSize(2);  // Set the text size to 2.  设置文字大小为2`
-`}`
-
-
-/* After the program in setup() runs, it runs the program in loop()
-  The loop() function is an infinite loop in which the program runs repeatedly
-void loop() {
-   ` M5.update();  // Read the press state of the key.   A, B, C  `
-        `M5.Power`
-            `.isResetbyPowerSW();  // Determine if M5Core is started when powered`
-                                  `// on.   `
-    `bool d =`
-        `M5.Power.isResetbyDeepsleep();  // Determine if M5Core starts after deep`
-                                        `// sleep. `
-
-
-    `M5.Lcd.println(`
-        `"<Sleep test>");  // The screen prints the formatted string and wraps`
-                          `// the line.   `
-    `M5.Lcd.printf("power-on triggered at:%s%s\n\n", (c) ? ("POWER-SW") : (""),`
-                  `(d) ? ("DeepSleep-end") : (""));`
-
-
-    `M5.Lcd.printf("Go lightSleep (5s or press buttonA wake up)\n");`
-    `delay(5000);  // delay 5000ms.  延迟5000ms`
-    `/*Restart after 10 seconds of light sleep and continue from the next line`
-    `Calling this function power button will disable the power button to restore`
-    `Please call M5.Power.setPowerBoostKeepOn(false)*/`
-    `/`
-    `请调用M5.Power.setPowerBoostKeepOn(false)*/`
-    `M5.Power.lightSleep(SLEEP_SEC(10));`
-    `M5.Lcd.printf("Go lightSleep (press buttonA wake up)\n");`
-    `delay(5000);`
-    `M5.Power.lightSleep(0);`
-
-
-    `M5.Lcd.printf("resume.\n\nGo deepSleep (press buttonA wake up) ");`
-    `delay(5000);`
-    `/*After waking up from deep sleep for 0 seconds, the CPU will restart and`
-    `the program will be executed from the beginning`
-    `Calling this function will disable the power button to restore the power`
-    `button Please call M5.Power.setPowerBoostKeepOn(false)*/`
-    `M5.Power.setPowerBoostKeepOn(false)*/`
-    `M5.Power.deepSleep(0);`
-`}`
 
 *******************************************************************************
 **2.5 PRIMER CÓDIGO GRANDE FUNCIONAL**
@@ -408,201 +212,58 @@ Este código fue el primer código que hicimos usando más de un sensor, usando 
 Es importante tener en cuenta que este código necesita que instalemos primero las librerías que necesita, en este caso dejaremos los links de descarga más abajo.
   
 Vamos a empezar este código instalando las librerías previamente mencionadas:
-`#include <WiFi.h>    `
-`#include <PubSubClient.h>  `
-`#include <WiFiClientSecure.h>`
- `#include <cstring>  `
-`#include <M5Stack.h>`
-`#include <DHT.h>`
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/6d636bc7-1689-48d2-8ac2-fb85b39144ec)
+
 
 Lo próximo en el código será añadir la red wifi y algunas funciones que utilizaremos después:
-`const char* ssid = "iPhone 13 Bry";    // nuestro wifi`
-`const char* password = "laparra12";  //contraseña wifi`
-`long lastMsg = 0;  `
-`char msg[50];`
-`char tmp[50];`
-`char hmd[50];`
-`char pha[50];`
-`int value = 0;`
-`#define DHT_PIN 22  // pin en el que se conecta el sensor de temperatura.`
-`DHT dht(DHT_PIN, DHT11);`
-`const int humsueloPin = 36;  // Puedes cambiarlo según la conexión física y los pines disponibles`
-`int valHumsuelo;`
-`float temperatura;`
-`float humedad;`
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/414017bc-c620-4897-8918-099de17a1008)
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/e3a3022e-9abe-4eb0-a7bb-a77d4df40190)
 
 Siguiendo con el código ahora toca la parte de declarar la pertinente información para el servidor HiveMQ y la certificación para la utilización:
-`const char* mqtt_server = "900b3f397cb946f3906cd7107bd93e1a.s2.eu.hivemq.cloud";`
-`const int mqtt_port = 8883; // nuestra ip de server.`
-`const char* mqtt_username = "ASDFG"; // name de usuario`
-`const char* mqtt_password = "1234567890'Aa";  //contraseña.`
-
-
-
-
-static const char* root_ca PROGMEM = R"EOF(
------BEGIN CERTIFICATE-----
-MIIFazCCA1OgAwIBAgIRAIIQz7DSQONZRGPgu2OCiwAwDQYJKoZIhvcNAQELBQAw
-TzELMAkGA1UEBhMCVVMxKTAnBgNVBAoTIEludGVybmV0IFNlY3VyaXR5IFJlc2Vh
-cmNoIEdyb3VwMRUwEwYDVQQDEwxJU1JHIFJvb3QgWDEwHhcNMTUwNjA0MTEwNDM4
-WhcNMzUwNjA0MTEwNDM4WjBPMQswCQYDVQQGEwJVUzEpMCcGA1UEChMgSW50ZXJu
-ZXQgU2VjdXJpdHkgUmVzZWFyY2ggR3JvdXAxFTATBgNVBAMTDElTUkcgUm9vdCBY
-MTCCAiIwDQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAK3oJHP0FDfzm54rVygc
-h77ct984kIxuPOZXoHj3dcKi/vVqbvYATyjb3miGbESTtrFj/RQSa78f0uoxmyF+
-0TM8ukj13Xnfs7j/EvEhmkvBioZxaUpmZmyPfjxwv60pIgbz5MDmgK7iS4+3mX6U
-A5/TR5d8mUgjU+g4rk8Kb4Mu0UlXjIB0ttov0DiNewNwIRt18jA8+o+u3dpjq+sW
-T8KOEUt+zwvo/7V3LvSye0rgTBIlDHCNAymg4VMk7BPZ7hm/ELNKjD+Jo2FR3qyH
-B5T0Y3HsLuJvW5iB4YlcNHlsdu87kGJ55tukmi8mxdAQ4Q7e2RCOFvu396j3x+UC
-B5iPNgiV5+I3lg02dZ77DnKxHZu8A/lJBdiB3QW0KtZB6awBdpUKD9jf1b0SHzUv
-KBds0pjBqAlkd25HN7rOrFleaJ1/ctaJxQZBKT5ZPt0m9STJEadao0xAH0ahmbWn
-OlFuhjuefXKnEgV4We0+UXgVCwOPjdAvBbI+e0ocS3MFEvzG6uBQE3xDk3SzynTn
-jh8BCNAw1FtxNrQHusEwMFxIt4I7mKZ9YIqioymCzLq9gwQbooMDQaHWBfEbwrbw
-qHyGO0aoSCqI3Haadr8faqU9GY/rOPNk3sgrDQoo//fb4hVC1CLQJ13hef4Y53CI
-rU7m2Ys6xt0nUW7/vGT1M0NPAgMBAAGjQjBAMA4GA1UdDwEB/wQEAwIBBjAPBgNV
-HRMBAf8EBTADAQH/MB0GA1UdDgQWBBR5tFnme7bl5AFzgAiIyBpY9umbbjANBgkq
-hkiG9w0BAQsFAAOCAgEAVR9YqbyyqFDQDLHYGmkgJykIrGF1XIpu+ILlaS/V9lZL
-ubhzEFnTIZd+50xx+7LSYK05qAvqFyFWhfFQDlnrzuBZ6brJFe+GnY+EgPbk6ZGQ
-3BebYhtF8GaV0nxvwuo77x/Py9auJ/GpsMiu/X1+mvoiBOv/2X/qkSsisRcOj/KK
-NFtY2PwByVS5uCbMiogziUwthDyC3+6WVwW6LLv3xLfHTjuCvjHIInNzktHCgKQ5
-ORAzI4JMPJ+GslWYHb4phowim57iaztXOoJwTdwJx4nLCgdNbOhdjsnvzqvHu7Ur
-TkXWStAmzOVyyghqpZXjFaH3pO3JLF+l+/+sKAIuvtd7u+Nxe5AW0wdeRlN8NwdC
-jNPElpzVmbUq4JUagEiuTDkHzsxHpFKVK7q4+63SM1N95R1NbdWhscdCb+ZAJzVc
-oyi3B43njTOQ5yOf+1CceWxG1bQVs5ZufpsMljq4Ui0/1lvh+wjChP4kqKOJ2qxq
-4RgqsahDYVvTH9w7jXbyLeiNdd8XM2w9U/t7y0Ff/9yi0GE44Za4rF2LN9d11TPA
-mRGunUHBcnWEvgJBQl9nJEiU0Zsnvgc/ubhPgXRR4Xq37Z0j4r7g1SgEEzwxA57d
-emyPxgcYxn/eR44/KJ4EBs+lVDR3veyJm+kXQ99b21/+jh5Xos1AnX5iItreGCc=
------END CERTIFICATE-----
-)EOF";
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/1880c60a-bb22-4a82-a312-a1f88efe2c59)
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/389d764c-8ac5-481b-80af-2ec3b75b6ccf)
 
 Después de esto tenemos que añadir el bucle de lectura de los sensores para realizar una calibración de los sensores, este bucle es para el sensor de temperatura y humedad del aire ya que el sensor DHT11 en nuestro caso al menos tarda unas cuantas lecturas en calibrar la temperatura:
-`WiFiClientSecure espClient;`
-`PubSubClient client(espClient);`
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/c33da38d-a065-4cb6-b374-c3958b6f6c7b)
 
 
-`bool sensorCalibrado = false;`
-`const int numLecturasCalibracion = 65;`
-`float sumaTemperaturas = 0;`
-`float sumaHumedad = 0;`
-`void calibrarSensor() {  `
-`Serial.println("Calibrando sensores...");`
-`for (int i = 0; i < numLecturasCalibracion; ++i) {`
-`sumaTemperaturas += dht.readTemperature();`
-`sumaHumedad = dht.readHumidity();`
-`delay(500); // Espera entre lecturas`
-`}`
-  `temperatura = sumaTemperaturas / numLecturasCalibracion;`
-  `humedad = sumaHumedad / numLecturasCalibracion;`
-  `Serial.print("Temperatura calibrada: ");`
-  `Serial.println(temperatura);`
-  `sensorCalibrado = true;`
-`}`
 
 Ahora vamos a empezar a añadir diferentes funciones para realizar acciones como la de conectarse a nuestro wifi o realizar un callback:
-`void setup_wifi() {`
-`delay(10);`
-`Serial.println();`
-`Serial.print("Connecting to ");`
-`Serial.println(ssid);`
-`WiFi.begin(ssid, password);`
-`while (WiFi.status() != WL_CONNECTED) {`
-`delay(500);`
-`Serial.print(".");`
-`}`
-`Serial.println("");`
-`Serial.println("WiFi connected");`
-`Serial.println("IP address: ");`
-`Serial.println(WiFi.localIP());`
-`}`
-`void callback(char* topic, byte* payload, unsigned int length) {`
-`Serial.print("Mensaje recibido en el canal: ");`
-`Serial.println(topic);`
-`String content = "";`
-`for (size_t i = 0; i < length; i++) {`
-`content.concat((char)payload[i]);`
-`}`
-`Serial.print(content);`
-`Serial.println();`
-`}`
-`void reconnect() {`
-`while (!client.connected()) {`
-`Serial.print("Attempting MQTT connection...");`
-`if(client.connect("ESP32Client", mqtt_username, mqtt_password)) {`
-`Serial.println("connected");`
-     
-`client.publish("HUMEDAD", msg);`
-`sprintf(msg, "%ld", valHumsuelo);  `
-
-
-`dtostrf(temperatura, 4, 1, tmp); // Convierte la temperatura a una cadena con un decimal`
-`client.publish("TEMPERATURA", tmp); // Publica la temperatura en el tema "TEMPERATURA"`
-
-
-`dtostrf(humedad, 4, 1, hmd);`
-`client.publish("HUMEDAD_AIRE", hmd);`
-
-
-`} else {`
-`Serial.print("failed, rc=");`
-`Serial.print(client.state());`
-`Serial.println(" try again in 2 seconds");`
-`delay(2000);`
-`}`
-`}`
-`}`
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/b8c7f4b8-a3bd-4fec-a8b7-0aba483710bf)
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/c2c98e88-d9eb-409a-9728-d9ce687fbcf5)
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/07849b00-a1ef-411f-984c-3823eb1a9fe8)
 
 Llegados a este punto ya vamos a comenzar configurando nuestro void setup:
-void setup() {
-`float temperatura = dht.readTemperature();`
-`float humedad = dht.readHumidity();`
-`M5.begin();`
-`pinMode(humsueloPin, INPUT);`
-`dht.begin();`
-`M5.Lcd.begin();`
-`M5.Lcd.fillScreen(BLACK);`
-`Serial.begin(115200);`
-`setup_wifi();`
-`espClient.setCACert(root_ca);`
-`client.setServer(mqtt_server, mqtt_port);`
-`client.subscribe("MEZUA");`
-`client.setCallback(callback);`
-`}`
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/c65592de-830a-4f7a-9b1d-964480434540)
 
-`Ahora vamos a finalizar el codigo con el void loop:`
-`void loop() {`
-`if (!sensorCalibrado) {`
-`calibrarSensor();`
-`}`
-`else {`
-`int sensorValue = analogRead(humsueloPin);`
-`float temperatura = dht.readTemperature();`
-`float humedad = dht.readHumidity();`
-
-
-`valHumsuelo = map(sensorValue, 0, 4096, 0, 100);  // Ajusta estos valores según tu calibración`
-`Serial.print("Valor del sensor: ");`
-`Serial.println(sensorValue);`
-`Serial.print("Humedad del suelo: ");`
-`Serial.print(valHumsuelo);`
-`Serial.println(" %");`
-`delay(1000);  `
-`client.publish("HUMEDAD", msg);`
-`sprintf(msg, "%ld", valHumsuelo);  `
-`dtostrf(temperatura, 4, 1, tmp); // Convierte la temperatura a una cadena con un decimal`
-`client.publish("TEMPERATURA", tmp); // Publica la temperatura en el tema "TEMPERATURA"`
-`dtostrf(humedad, 4, 1, hmd);`
-`client.publish("HUMEDAD_AIRE", hmd);`
-`if (!client.connected()) {`
-`reconnect();`
-`}`
-`client.loop();`
-`client.subscribe("MEZUA");`
-`delay(5000);`
-`M5.Power.lightSleep(SLEEP_SEC(10));`
-`M5.Power.reset();`
-`}`
-`}`
+Ahora vamos a finalizar el codigo con el void loop:
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/f67e2621-5acc-4d55-b6b3-b56705f408ac)
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/b9ff0b32-7c3f-4ea6-8015-bc390a403510)
 
 Con todos estos códigos ya juntos y funcionando lo único que nos faltaria es terminar de configurar los 2 sensores que tenemos y realizar el código final con todos los sensores funcionando.
+
+**2.6 CODIGO TEMPERATURA DEL AGUA.**
+
+Este código lleva 2 librerías nuevas que vamos a tener que descargar desde el propio arduino IDE, es un código muy sencillo que con sus propias librerías realiza una lectura en valor analógico de nuestro sensor.
+
+Comenzamos el código incluyendo las librerías:
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/78841a96-59e6-4411-aeb2-e33004d3b6ec)
+
+Vamos a seguir el código añadiendo el pin en el que tenemos conectado el sensor y a utilizar la programación de la librería:
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/1d8f4ece-3429-477c-b11c-91b6634af759)
+
+Seguiremos con el void setup:
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/b0288c4a-e7ee-4198-8f70-ee5bf65f9f9d)
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/722379b1-0b3c-4f92-aad3-1e0924b93271)
+
+Terminamos el código añadiendo el void loop:
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/991c59e5-b999-4f68-a2b9-a8bd0c13e622)
+
+Con esto el código ya estaría funcional, podemos ver los valores que refleja en el monitor serie, nosotros hemos utilizado para este sensor el pin 21 pero se puede cambiar por otro pin.
+
+2.7 CÓDIGO SENSOR PH.
+
+El sensor de pH es el último sensor que tenemos que configurar en nuestro proyecto, para usarse no requiere de ningún tipo de librería, no separaremos en partes el programa ya que no es muy largo y al no tener librerías es como un código convencional.
 
 *******************************************************************************
 
@@ -619,10 +280,14 @@ Las dos formas más comunes de instalar librerias serían las siguientes:
 Podemos instalar las librerías desde una página web ( normalmente usaremos reddit ) o también podemos descargar las librerías directamente en el arduino IDE.
 Para poder instalarlas desde internet es muy sencillo, buscaremos la librería que queremos instalar y la descargamos en formato .ZIP, posteriormente tendremos que acceder a nuestro arduino IDE, ir al apartado de sketch, darle a incluir biblioteca y posteriormente a añadir biblioteca .ZIP.
 
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/98d04742-1a46-4185-b8a2-5028d60948fe)
 
 
 La otra forma para poder instalar las librerías sería directamente desde arduino IDE, el problema con esto es que muchas de las librerías que utilizaremos no se encuentran para descargar de forma nativa, por lo tanto, la única forma de poder instalar las librerías será directamente desde internet.
 Para descargar la librería desde arduino IDE lo único que tenemos que hacer es presionar en el icono de las librerías y buscar la que estamos buscando.
+
+ 
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/27cf4ed1-d317-4642-8d38-aa6b02b2481c)
 
 *******************************************************************************
 
@@ -647,8 +312,6 @@ Esta librería la descargamos desde el propio arduino IDE.
 
 **Librería DHT.h:**
 [https://www.arduino.cc/reference/en/libraries/dht-sensor-library/](https://www.arduino.cc/reference/en/libraries/dht-sensor-library/)
-
-https://www.arduino.cc/reference/en/libraries/dht-sensor-library/
 
 *******************************************************************************
 
