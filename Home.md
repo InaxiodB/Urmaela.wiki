@@ -791,6 +791,8 @@ En el primer arranque poniendo las credenciales de login del WIFI, actualizamos 
 *******************************************************************************
 
 # **[5] THINGSBOARD]**
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/40b4091a-8387-412e-a3d9-647f3b27f262)
+
 
 **5.1) ¿Qué es? **
 ThingsBoard es una plataforma de código abierto para el desarrollo de soluciones de Internet de las cosas (IoT). Proporciona herramientas y servicios que permiten la conexión, recopilación, visualización y análisis de datos provenientes de dispositivos IoT. 
