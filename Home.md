@@ -27,6 +27,8 @@ Things Board
 **1.1)¿Qué es?**
 M5StickC es un mini controlador, dotado del procesador ESP32. Es una plataforma apta para el desarrollo de aplicaciones IoT, fácil de usar y de código abierto.
 
+*******************************************************************************
+
 **1.2) Características**
 
 Alimentación:5V-5.5V @500mA
@@ -46,6 +48,7 @@ Imagen en Anexo
 
 *Una vez acabado el tutorial copiaremos [este documento de desarrollo](https://docs.google.com/document/d/1lLqQBVseK-u9Hf9trB93wI-ntNnm_BzgZO75gRIrCJE/edit) creado por ander.
 
+*******************************************************************************
 
 **1 Inicio TUTORIAL **
 
@@ -56,6 +59,8 @@ Imagen en Anexo
 En este documento explicaremos todo lo que tiene que ver con el M5STACK con nuestro proyecto ( módulos, programación, pruebas… ).
 El M5STACK está compuesto por módulos que se acoplan a su estructura principal, esto es algo importante ya que tenemos que tener en cuenta que para realizar algunas acciones extra nuestra M5STACK deberá tener algún módulo especial.
 Nosotros, por ejemplo, para utilizar unas librerías específicas para la comunicación de una tarjeta SIM con nuestra M5STACK tuvimos que utilizar un módulo NB-IoT.
+
+*******************************************************************************
 
 **1.2 SOFTWARE M5STACK Y SENSORES.**
 
@@ -74,6 +79,7 @@ Todo funcionó correctamente, con el código que realizamos el M5STACK encendia 
 
 El código del sensor de pH que utilizamos fue el código de ejemplo que nos daba el fabricante para arduino, lo único que hicimos fue adaptarlo a nuestro M5STACK.
 
+*******************************************************************************
 
 **2.1 CÓDIGO CONECTARSE A INTERNET Y A HIVEMQ.**
 
@@ -86,136 +92,133 @@ Las librerías que utilizaremos:
 `#include <cstring> `
 
 La parte para conectarnos a HiveMQ y wifi:
-const char* ssid = "ZYXEL 1";    // nuestro wifi
-const char* password = "123456789";  //contraseña wifi
-long randomNumber; 
-long lastMsg = 0;  
-char msg[50];
-int value = 0;
-int aleatorio = 0;
+`const char* ssid = "ZYXEL 1";    // nuestro wifi`
+`const char* password = "123456789";  //contraseña wifi`
+`long randomNumber; `
+`long lastMsg = 0;  `
+`char msg[50];`
+`int value = 0;`
+`int aleatorio = 0;`
 
+`const char* mqtt_server = "900b3f397cb946f3906cd7107bd93e1a.s2.eu.hivemq.cloud";`
+`const int mqtt_port = 8883; // nuestra ip de server.`
+`const char* mqtt_username = "urmaela"; // name de usuario `
+`const char* mqtt_password = "urmaela12";  //contraseña.`
 
-
-
-const char* mqtt_server = "900b3f397cb946f3906cd7107bd93e1a.s2.eu.hivemq.cloud";
-const int mqtt_port = 8883; // nuestra ip de server.
-const char* mqtt_username = "urmaela"; // name de usuario 
-const char* mqtt_password = "urmaela12";  //contraseña.
-
-Necesidad de un certificado: Por alguna extraña razón en una de las webs donde encontramos información de códigos parecidos tenían puesto en el codigo un certificado para poder usar unos comandos, por alguna razón lo necesitamos añadir en el código para que todo funcione correctamente:
+**Necesidad de un certificado:** Por alguna extraña razón en una de las webs donde encontramos información de códigos parecidos tenían puesto en el codigo un certificado para poder usar unos comandos, por alguna razón lo necesitamos añadir en el código para que todo funcione correctamente:
 
 static const char* root_ca PROGMEM = R"EOF(
------BEGIN CERTIFICATE-----
-MIIFazCCA1OgAwIBAgIRAIIQz7DSQONZRGPgu2OCiwAwDQYJKoZIhvcNAQELBQAw
-TzELMAkGA1UEBhMCVVMxKTAnBgNVBAoTIEludGVybmV0IFNlY3VyaXR5IFJlc2Vh
-cmNoIEdyb3VwMRUwEwYDVQQDEwxJU1JHIFJvb3QgWDEwHhcNMTUwNjA0MTEwNDM4
-WhcNMzUwNjA0MTEwNDM4WjBPMQswCQYDVQQGEwJVUzEpMCcGA1UEChMgSW50ZXJu
-ZXQgU2VjdXJpdHkgUmVzZWFyY2ggR3JvdXAxFTATBgNVBAMTDElTUkcgUm9vdCBY
-MTCCAiIwDQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAK3oJHP0FDfzm54rVygc
-h77ct984kIxuPOZXoHj3dcKi/vVqbvYATyjb3miGbESTtrFj/RQSa78f0uoxmyF+
-0TM8ukj13Xnfs7j/EvEhmkvBioZxaUpmZmyPfjxwv60pIgbz5MDmgK7iS4+3mX6U
-A5/TR5d8mUgjU+g4rk8Kb4Mu0UlXjIB0ttov0DiNewNwIRt18jA8+o+u3dpjq+sW
-T8KOEUt+zwvo/7V3LvSye0rgTBIlDHCNAymg4VMk7BPZ7hm/ELNKjD+Jo2FR3qyH
-B5T0Y3HsLuJvW5iB4YlcNHlsdu87kGJ55tukmi8mxdAQ4Q7e2RCOFvu396j3x+UC
-B5iPNgiV5+I3lg02dZ77DnKxHZu8A/lJBdiB3QW0KtZB6awBdpUKD9jf1b0SHzUv
-KBds0pjBqAlkd25HN7rOrFleaJ1/ctaJxQZBKT5ZPt0m9STJEadao0xAH0ahmbWn
-OlFuhjuefXKnEgV4We0+UXgVCwOPjdAvBbI+e0ocS3MFEvzG6uBQE3xDk3SzynTn
-jh8BCNAw1FtxNrQHusEwMFxIt4I7mKZ9YIqioymCzLq9gwQbooMDQaHWBfEbwrbw
-qHyGO0aoSCqI3Haadr8faqU9GY/rOPNk3sgrDQoo//fb4hVC1CLQJ13hef4Y53CI
-rU7m2Ys6xt0nUW7/vGT1M0NPAgMBAAGjQjBAMA4GA1UdDwEB/wQEAwIBBjAPBgNV
-HRMBAf8EBTADAQH/MB0GA1UdDgQWBBR5tFnme7bl5AFzgAiIyBpY9umbbjANBgkq
-hkiG9w0BAQsFAAOCAgEAVR9YqbyyqFDQDLHYGmkgJykIrGF1XIpu+ILlaS/V9lZL
-ubhzEFnTIZd+50xx+7LSYK05qAvqFyFWhfFQDlnrzuBZ6brJFe+GnY+EgPbk6ZGQ
-3BebYhtF8GaV0nxvwuo77x/Py9auJ/GpsMiu/X1+mvoiBOv/2X/qkSsisRcOj/KK
-NFtY2PwByVS5uCbMiogziUwthDyC3+6WVwW6LLv3xLfHTjuCvjHIInNzktHCgKQ5
-ORAzI4JMPJ+GslWYHb4phowim57iaztXOoJwTdwJx4nLCgdNbOhdjsnvzqvHu7Ur
-TkXWStAmzOVyyghqpZXjFaH3pO3JLF+l+/+sKAIuvtd7u+Nxe5AW0wdeRlN8NwdC
-jNPElpzVmbUq4JUagEiuTDkHzsxHpFKVK7q4+63SM1N95R1NbdWhscdCb+ZAJzVc
-oyi3B43njTOQ5yOf+1CceWxG1bQVs5ZufpsMljq4Ui0/1lvh+wjChP4kqKOJ2qxq
-4RgqsahDYVvTH9w7jXbyLeiNdd8XM2w9U/t7y0Ff/9yi0GE44Za4rF2LN9d11TPA
-mRGunUHBcnWEvgJBQl9nJEiU0Zsnvgc/ubhPgXRR4Xq37Z0j4r7g1SgEEzwxA57d
-emyPxgcYxn/eR44/KJ4EBs+lVDR3veyJm+kXQ99b21/+jh5Xos1AnX5iItreGCc=
------END CERTIFICATE-----
-)EOF";
+`-----BEGIN CERTIFICATE-----`
+`MIIFazCCA1OgAwIBAgIRAIIQz7DSQONZRGPgu2OCiwAwDQYJKoZIhvcNAQELBQAw`
+`TzELMAkGA1UEBhMCVVMxKTAnBgNVBAoTIEludGVybmV0IFNlY3VyaXR5IFJlc2Vh`
+`cmNoIEdyb3VwMRUwEwYDVQQDEwxJU1JHIFJvb3QgWDEwHhcNMTUwNjA0MTEwNDM4`
+`WhcNMzUwNjA0MTEwNDM4WjBPMQswCQYDVQQGEwJVUzEpMCcGA1UEChMgSW50ZXJu`
+`ZXQgU2VjdXJpdHkgUmVzZWFyY2ggR3JvdXAxFTATBgNVBAMTDElTUkcgUm9vdCBY`
+`MTCCAiIwDQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAK3oJHP0FDfzm54rVygc`
+`h77ct984kIxuPOZXoHj3dcKi/vVqbvYATyjb3miGbESTtrFj/RQSa78f0uoxmyF+`
+`0TM8ukj13Xnfs7j/EvEhmkvBioZxaUpmZmyPfjxwv60pIgbz5MDmgK7iS4+3mX6U`
+`A5/TR5d8mUgjU+g4rk8Kb4Mu0UlXjIB0ttov0DiNewNwIRt18jA8+o+u3dpjq+sW`
+`T8KOEUt+zwvo/7V3LvSye0rgTBIlDHCNAymg4VMk7BPZ7hm/ELNKjD+Jo2FR3qyH`
+`B5T0Y3HsLuJvW5iB4YlcNHlsdu87kGJ55tukmi8mxdAQ4Q7e2RCOFvu396j3x+UC`
+`B5iPNgiV5+I3lg02dZ77DnKxHZu8A/lJBdiB3QW0KtZB6awBdpUKD9jf1b0SHzUv`
+`KBds0pjBqAlkd25HN7rOrFleaJ1/ctaJxQZBKT5ZPt0m9STJEadao0xAH0ahmbWn`
+`OlFuhjuefXKnEgV4We0+UXgVCwOPjdAvBbI+e0ocS3MFEvzG6uBQE3xDk3SzynTn`
+`jh8BCNAw1FtxNrQHusEwMFxIt4I7mKZ9YIqioymCzLq9gwQbooMDQaHWBfEbwrbw`
+`qHyGO0aoSCqI3Haadr8faqU9GY/rOPNk3sgrDQoo//fb4hVC1CLQJ13hef4Y53CI`
+`rU7m2Ys6xt0nUW7/vGT1M0NPAgMBAAGjQjBAMA4GA1UdDwEB/wQEAwIBBjAPBgNV`
+`HRMBAf8EBTADAQH/MB0GA1UdDgQWBBR5tFnme7bl5AFzgAiIyBpY9umbbjANBgkq`
+`hkiG9w0BAQsFAAOCAgEAVR9YqbyyqFDQDLHYGmkgJykIrGF1XIpu+ILlaS/V9lZL`
+`ubhzEFnTIZd+50xx+7LSYK05qAvqFyFWhfFQDlnrzuBZ6brJFe+GnY+EgPbk6ZGQ`
+`3BebYhtF8GaV0nxvwuo77x/Py9auJ/GpsMiu/X1+mvoiBOv/2X/qkSsisRcOj/KK`
+`NFtY2PwByVS5uCbMiogziUwthDyC3+6WVwW6LLv3xLfHTjuCvjHIInNzktHCgKQ5`
+`ORAzI4JMPJ+GslWYHb4phowim57iaztXOoJwTdwJx4nLCgdNbOhdjsnvzqvHu7Ur`
+`TkXWStAmzOVyyghqpZXjFaH3pO3JLF+l+/+sKAIuvtd7u+Nxe5AW0wdeRlN8NwdC`
+`jNPElpzVmbUq4JUagEiuTDkHzsxHpFKVK7q4+63SM1N95R1NbdWhscdCb+ZAJzVc`
+`oyi3B43njTOQ5yOf+1CceWxG1bQVs5ZufpsMljq4Ui0/1lvh+wjChP4kqKOJ2qxq`
+`4RgqsahDYVvTH9w7jXbyLeiNdd8XM2w9U/t7y0Ff/9yi0GE44Za4rF2LN9d11TPA`
+`mRGunUHBcnWEvgJBQl9nJEiU0Zsnvgc/ubhPgXRR4Xq37Z0j4r7g1SgEEzwxA57d`
+`emyPxgcYxn/eR44/KJ4EBs+lVDR3veyJm+kXQ99b21/+jh5Xos1AnX5iItreGCc=`
+`-----END CERTIFICATE-----
+)EOF";`
 
 La siguiente parte son básicamente funciones que hemos añadido para que realice las tareas que queremos:
 
-WiFiClientSecure espClient;
-PubSubClient client(espClient);
+`WiFiClientSecure espClient;`
+`PubSubClient client(espClient);`
 
 
-void setup_wifi() {
-  delay(10);
-  Serial.println();
-  Serial.print("Connecting to ");
-  Serial.println(ssid);
-  WiFi.begin(ssid, password);
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(500);
-    Serial.print(".");
-  }
-  Serial.println("");
-  Serial.println("WiFi connected");
-  Serial.println("IP address: ");
-  Serial.println(WiFi.localIP());
-}
+`void setup_wifi() {`
+  `delay(10);`
+  `Serial.println();`
+  `Serial.print("Connecting to ");`
+  `Serial.println(ssid);`
+  `WiFi.begin(ssid, password);`
+  `while (WiFi.status() != WL_CONNECTED) {`
+    `delay(500);`
+    `Serial.print(".");`
+  `}`
+  `Serial.println("");`
+  `Serial.println("WiFi connected");`
+  `Serial.println("IP address: ");`
+  `Serial.println(WiFi.localIP());`
+`}`
 
 
-void callback(char* topic, byte* payload, unsigned int length) {
-  Serial.print("Mensaje recibido en el canal: ");
-  Serial.println(topic);
-  String content = "";
-    for (size_t i = 0; i < length; i++)
-    {
-        content.concat((char)payload[i]);
-    }
-    Serial.print(content);
-    Serial.println();
-}
-void reconnect() {
-  while (!client.connected()) {
-    Serial.print("Attempting MQTT connection...");
-    if (client.connect("ESP32Client", mqtt_username, mqtt_password)) {
-      Serial.println("connected");
-    } else {
-      Serial.print("failed, rc=");
-      Serial.print(client.state());
-      Serial.println(" try again in 2 seconds");
-      delay(2000);
-    }
-  }
-}
-void setup() {
-  Serial.begin(9600);
-  setup_wifi();
-  espClient.setCACert(root_ca);
-  client.setServer(mqtt_server, mqtt_port);
-  client.subscribe("MEZUA");
-  client.setCallback(callback);
-}
-void loop() {
+`void callback(char* topic, byte* payload, unsigned int length) {`
+  `Serial.print("Mensaje recibido en el canal: ");`
+  `Serial.println(topic);`
+  `String content = "";`
+    `for (size_t i = 0; i < length; i++)`
+    `{`
+        `content.concat((char)payload[i]);`
+    `}`
+    `Serial.print(content);`
+    `Serial.println();`
+`}`
+`void reconnect() {`
+  `while (!client.connected()) {`
+    `Serial.print("Attempting MQTT connection...");`
+    `if (client.connect("ESP32Client", mqtt_username, mqtt_password)) {`
+      `Serial.println("connected");`
+    `} else {`
+      `Serial.print("failed, rc=");`
+      `Serial.print(client.state());`
+      `Serial.println(" try again in 2 seconds");`
+      `delay(2000);`
+    `}`
+  `}`
+`}`
+`void setup() {`
+  `Serial.begin(9600);`
+  `setup_wifi();`
+  `espClient.setCACert(root_ca);`
+  `client.setServer(mqtt_server, mqtt_port);`
+  `client.subscribe("MEZUA");`
+  `client.setCallback(callback);`
+`}`
+`void loop() {`
 
 
-   randomNumber = random(1,100);
- if(aleatorio == 0){
- client.publish("M5STACK", msg);
- sprintf(msg, "%ld", randomNumber);  
+   `randomNumber = random(1,100);`
+ `if(aleatorio == 0){`
+ `client.publish("M5STACK", msg);`
+ `sprintf(msg, "%ld", randomNumber);  `
 
 
-aleatorio ++;
- }
-if(aleatorio >= 1){
-  Serial.println(msg);
-   aleatorio = 0;
-}
-  if (!client.connected()) {
-    reconnect();
-  }
-  client.loop();
- // client.publish("M5STACK", "MENSAJE DE PRUEBA");
-    client.subscribe("MEZUA");
-delay(7000);
-}
+`aleatorio ++;`
+ `}`
+`if(aleatorio >= 1){`
+  `Serial.println(msg);`
+   `aleatorio = 0;`
+`}`
+  `if (!client.connected()) {`
+    `reconnect();`
+  `}`
+  `client.loop();`
+ `// client.publish("M5STACK", "MENSAJE DE PRUEBA");`
+    `client.subscribe("MEZUA");`
+`delay(7000);`
+`}`
 
 
 Aquí termina el código para la conexión wifi y de HiveMQ, aquí queremos agregar una página web que ha sido vital para lograr realizar el código:
@@ -223,6 +226,7 @@ Aquí termina el código para la conexión wifi y de HiveMQ, aquí queremos agre
 
 https://www.luisllamas.es/enviar-y-recibir-mensajes-por-mqtt-con-arduino-y-la-libreria-pubsubclient/
 
+*******************************************************************************
 
 **2.2 CÓDIGO SENSOR DE HUMEDAD.**
 
@@ -230,66 +234,49 @@ El código que vamos a ver a continuación es el que hace funcionar el sensor de
 
 Para empezar el código añadimos la librería del M5STACK y añadimos el pin del sensor:
 
-#include <M5Stack.h>
+`#include <M5Stack.h>`
 
-
-
-
-const int humsueloPin = 36;  // Puedes cambiarlo según la conexión física y los pines disponibles
-int valHumsuelo;
-
-
+`const int humsueloPin = 36;  // Puedes cambiarlo según la conexión física y los pines disponibles`
+`int valHumsuelo;`
 
 Seguiremos añadiendo el Void Setup:
 
-void setup() {
-  M5.begin();
-  Serial.begin(115200);
-  pinMode(humsueloPin, INPUT);
+`void setup() {`
+  `M5.begin();`
+  `Serial.begin(115200);`
+  `pinMode(humsueloPin, INPUT);`
 
-
-
-
-  M5.Lcd.begin();
-  M5.Lcd.fillScreen(BLACK);
-}
+  `M5.Lcd.begin();`
+  `M5.Lcd.fillScreen(BLACK);`
+`}`
 
 Y terminaremos con el Void Loop, aquí, en este apartado tenemos una línea en especial que quizás tengas que cambiar dependiendo del sensor que estés utilizando, es linea funciona añadiendo en orden el valor analogico minimo del sensor, el valor analogico maximo del sensor, el número mínimo que mostrar, el número máximo que puede mostrar:
 
-void loop() {
-  // Leer valor del sensor
-  int sensorValue = analogRead(humsueloPin);
+`void loop() {`
+  `// Leer valor del sensor`
+  `int sensorValue = analogRead(humsueloPin);`
 
+  `// Convertir valor en porcentaje (ajustar según la calibración del sensor)`
+  `valHumsuelo = map(sensorValue, 0, 4075, 0, 100);  // Ajusta estos valores según tu calibración`
 
+  `// Mostrar valor en la pantalla del M5STACK`
+  `M5.Lcd.setTextSize(2);`
+  `M5.Lcd.setTextColor(WHITE);`
+  `M5.Lcd.setCursor(10, 10);`
+  `M5.Lcd.printf("Humedad del suelo: %d %%", valHumsuelo);`
 
+  `// Imprimir valor en el Monitor Serial (opcional)`
+  `Serial.print("Valor del sensor: ");`
+  `Serial.println(sensorValue);`
+  `Serial.print("Humedad del suelo: ");`
+  `Serial.print(valHumsuelo);`
+  `Serial.println(" %");`
 
-  // Convertir valor en porcentaje (ajustar según la calibración del sensor)
-  valHumsuelo = map(sensorValue, 0, 4075, 0, 100);  // Ajusta estos valores según tu calibración
-
-
-
-
-  // Mostrar valor en la pantalla del M5STACK
-  M5.Lcd.setTextSize(2);
-  M5.Lcd.setTextColor(WHITE);
-  M5.Lcd.setCursor(10, 10);
-  M5.Lcd.printf("Humedad del suelo: %d %%", valHumsuelo);
-
-
-
-
-  // Imprimir valor en el Monitor Serial (opcional)
-  Serial.print("Valor del sensor: ");
-  Serial.println(sensorValue);
-  Serial.print("Humedad del suelo: ");
-  Serial.print(valHumsuelo);
-  Serial.println(" %");
-
-
-  delay(1000);  // Espera 1 segundo antes de la próxima lectura
-}
+  `delay(1000);  // Espera 1 segundo antes de la próxima lectura`
+`}`
 Para obtener información para realizar el código utilizamos Chat GPT, una herramienta muy buena a la hora de crear códigos pero recomendamos que reviséis el código que proporciona ya que no siempre funciona.
 
+*******************************************************************************
 
 **2.3 SENSOR DE TEMPERATURA Y HUMEDAD DEL AIRE.**
 
@@ -299,51 +286,53 @@ Otra cosa a tener en cuenta el DHT11 es que necesita llevar su propia librería,
 
 Podemos descargar la libreria aqui:
 
-https://www.arduino.cc/reference/en/libraries/dht-sensor-library/
+[ https://www.arduino.cc/reference/en/libraries/dht-sensor-library/]( https://www.arduino.cc/reference/en/libraries/dht-sensor-library/)
+
 
 Comenzaremos el código añadiendo precisamente las librerías del DHT11 y del M5STACK:
-#include <M5Stack.h>
-#include <DHT.h>
+`#include <M5Stack.h>`
+`#include <DHT.h>`
 
 Continuaremos el código añadiendo una línea en la que asignaremos el pin de nuestro sensor y el tipo de sensor del que se trata ( DHT11 ):
-#define DHT_PIN 22  // Conecta el pin de datos del DHT11 a este pin
-DHT dht(DHT_PIN, DHT11);
+`#define DHT_PIN 22  // Conecta el pin de datos del DHT11 a este pin`
+`DHT dht(DHT_PIN, DHT11);`
 
 Una vez tengamos lo anterior preparado comenzaremos con el void setup:
-void setup() {
-  M5.begin();
-  Serial.begin(115200);
-  dht.begin();
-  M5.Lcd.begin();
-  M5.Lcd.fillScreen(BLACK);
-}
+`void setup() {`
+  `M5.begin();`
+  `Serial.begin(115200);`
+  `dht.begin();`
+  `M5.Lcd.begin();`
+  `M5.Lcd.fillScreen(BLACK);`
+`}`
 
 Terminaremos añadiendo el void loop al codigo utilizando el dht.read para leer los datos de humedad y temperatura con nuestro sensor:
 
 
-void loop() {
-  // Leer la temperatura y la humedad
-  float temperatura = dht.readTemperature();
-  float humedad = dht.readHumidity();
+`void loop() {`
+  `// Leer la temperatura y la humedad`
+  `float temperatura = dht.readTemperature();`
+  `float humedad = dht.readHumidity();`
 
 
-  // Mostrar los datos en la pantalla del M5STACK
-  M5.Lcd.setTextSize(2);
-  M5.Lcd.setTextColor(WHITE);
-  M5.Lcd.setCursor(10, 10);
-  M5.Lcd.printf("Temperatura: %.1f C", temperatura);
-  M5.Lcd.setCursor(10, 40);
-  M5.Lcd.printf("Humedad: %.1f %%", humedad);
-  // Imprimir los datos en el Monitor Serial (opcional)
-  Serial.print("Temperatura: ");
-  Serial.print(temperatura);
-  Serial.println(" C");
-  Serial.print("Humedad: ");
-  Serial.print(humedad);
-  Serial.println(" %");
-delay(1200);
-}
+  `// Mostrar los datos en la pantalla del M5STACK`
+  `M5.Lcd.setTextSize(2);`
+  `M5.Lcd.setTextColor(WHITE);`
+  `M5.Lcd.setCursor(10, 10);`
+  `M5.Lcd.printf("Temperatura: %.1f C", temperatura);`
+  `M5.Lcd.setCursor(10, 40);`
+  `M5.Lcd.printf("Humedad: %.1f %%", humedad);`
+  `// Imprimir los datos en el Monitor Serial (opcional)`
+  `Serial.print("Temperatura: ");`
+  `Serial.print(temperatura);`
+  `Serial.println(" C");`
+  `Serial.print("Humedad: ");`
+  `Serial.print(humedad);`
+  `Serial.println(" %");`
+`delay(1200);`
+`}`
 
+*******************************************************************************
 
 **2.4 CÓDIGO ENCENDER Y APAGAR M5STACK**
 
@@ -352,83 +341,63 @@ Este código nosotros lo hemos cambiado para que despierte sin tener que pulsar 
 
 /*
 *******************************************************************************
-*Copyright (c) 2023 by M5Stack
-*                  Equipped with M5Core sample source code
-*                          配套  M5Core 示例源代码
-* Visit for more information: https://docs.m5stack.com/en/core/gray
-* 获取更多资料请访问: https://docs.m5stack.com/zh_CN/core/gray
-*
-* Describe: Power example.  电源管理示例
-* Date: 2021/7/21
 *******************************************************************************
 */
-#include <M5Stack.h>
-
-
-/* After M5Core is started or reset
-the program in the setUp () function will be run, and this part will only be run
-once. 在 M5Core
-启动或者复位后，即会开始执行setup()函数中的程序，该部分只会执行一次。 */
-void setup() {
-    M5.begin();        // Init M5Core.  初始化 M5Core
-    M5.Power.begin();  // Init Power module.  初始化电源模块
-    M5.Power.setWakeupButton(BUTTON_A_PIN);  // Set the screen wake-up button to
-                                             // A.  将屏幕唤醒的按键设置为A
-    M5.Lcd.setBrightness(
-        200);  // Set the screen brightness to 200 nits.  设置屏幕亮度为200尼特
-    M5.lcd.setTextSize(2);  // Set the text size to 2.  设置文字大小为2
-}
+`#include <M5Stack.h>`
+`void setup() {`
+    `M5.begin();        // Init M5Core.  初始化 M5Core`
+    `M5.Power.begin();  // Init Power module.  初始化电源模块`
+    `M5.Power.setWakeupButton(BUTTON_A_PIN);  // Set the screen wake-up button to`
+                                             `// A.  将屏幕唤醒的按键设置为A`
+    `M5.Lcd.setBrightness(`
+        `200);  // Set the screen brightness to 200 nits.  设置屏幕亮度为200尼特`
+    `M5.lcd.setTextSize(2);  // Set the text size to 2.  设置文字大小为2`
+`}`
 
 
 /* After the program in setup() runs, it runs the program in loop()
   The loop() function is an infinite loop in which the program runs repeatedly
-  在setup()函数中的程序执行完后，会接着执行loop()函数中的程序
-  loop()函数是一个死循环，其中的程序会不断的重复运行 */
 void loop() {
-    M5.update();  // Read the press state of the key.  读取按键 A, B, C 的状态
-    bool c =
-        M5.Power
-            .isResetbyPowerSW();  // Determine if M5Core is started when powered
-                                  // on.  确定M5Core是否在接通电源时启动
-    bool d =
-        M5.Power.isResetbyDeepsleep();  // Determine if M5Core starts after deep
-                                        // sleep. 确定M5Core是否在深度睡眠后启动
+   ` M5.update();  // Read the press state of the key.   A, B, C  `
+        `M5.Power`
+            `.isResetbyPowerSW();  // Determine if M5Core is started when powered`
+                                  `// on.   `
+    `bool d =`
+        `M5.Power.isResetbyDeepsleep();  // Determine if M5Core starts after deep`
+                                        `// sleep. `
 
 
-    M5.Lcd.println(
-        "<Sleep test>");  // The screen prints the formatted string and wraps
-                          // the line.  输出格式化字符串并换行
-    M5.Lcd.printf("power-on triggered at:%s%s\n\n", (c) ? ("POWER-SW") : (""),
-                  (d) ? ("DeepSleep-end") : (""));
+    `M5.Lcd.println(`
+        `"<Sleep test>");  // The screen prints the formatted string and wraps`
+                          `// the line.   `
+    `M5.Lcd.printf("power-on triggered at:%s%s\n\n", (c) ? ("POWER-SW") : (""),`
+                  `(d) ? ("DeepSleep-end") : (""));`
 
 
-    M5.Lcd.printf("Go lightSleep (5s or press buttonA wake up)\n");
-    delay(5000);  // delay 5000ms.  延迟5000ms
-    /*Restart after 10 seconds of light sleep and continue from the next line
-    Calling this function power button will disable the power button to restore
-    Please call M5.Power.setPowerBoostKeepOn(false)*/
-    /*轻度睡眠10秒后重新启动，程序从下一行继续执行
-    调用此函数将禁用电源按钮，要恢复电源按钮
-    请调用M5.Power.setPowerBoostKeepOn(false)*/
-    M5.Power.lightSleep(SLEEP_SEC(10));
-    M5.Lcd.printf("Go lightSleep (press buttonA wake up)\n");
-    delay(5000);
-    M5.Power.lightSleep(0);
+    `M5.Lcd.printf("Go lightSleep (5s or press buttonA wake up)\n");`
+    `delay(5000);  // delay 5000ms.  延迟5000ms`
+    `/*Restart after 10 seconds of light sleep and continue from the next line`
+    `Calling this function power button will disable the power button to restore`
+    `Please call M5.Power.setPowerBoostKeepOn(false)*/`
+    `/`
+    `请调用M5.Power.setPowerBoostKeepOn(false)*/`
+    `M5.Power.lightSleep(SLEEP_SEC(10));`
+    `M5.Lcd.printf("Go lightSleep (press buttonA wake up)\n");`
+    `delay(5000);`
+    `M5.Power.lightSleep(0);`
 
 
-    M5.Lcd.printf("resume.\n\nGo deepSleep (press buttonA wake up) ");
-    delay(5000);
-    /*After waking up from deep sleep for 0 seconds, the CPU will restart and
-    the program will be executed from the beginning
-    Calling this function will disable the power button to restore the power
-    button Please call M5.Power.setPowerBoostKeepOn(false)*/
-    /*深度睡眠0秒后唤醒,CPU将重新启动，程序将从头开始执行
-    调用此函数将禁用电源按钮，要恢复电源按钮
-    请调用M5.Power.setPowerBoostKeepOn(false)*/
-    M5.Power.deepSleep(0);
-}
+    `M5.Lcd.printf("resume.\n\nGo deepSleep (press buttonA wake up) ");`
+    `delay(5000);`
+    `/*After waking up from deep sleep for 0 seconds, the CPU will restart and`
+    `the program will be executed from the beginning`
+    `Calling this function will disable the power button to restore the power`
+    `button Please call M5.Power.setPowerBoostKeepOn(false)*/`
+    `M5.Power.setPowerBoostKeepOn(false)*/`
+    `M5.Power.deepSleep(0);`
+`}`
 
-
+*******************************************************************************
 **2.5 PRIMER CÓDIGO GRANDE FUNCIONAL**
 
 Este código fue el primer código que hicimos usando más de un sensor, usando la función de sleep con el M5STACK y usando la función de mandar la información a nuestro servidor de HiveMQ.
@@ -436,34 +405,34 @@ Este código fue el primer código que hicimos usando más de un sensor, usando 
 Es importante tener en cuenta que este código necesita que instalemos primero las librerías que necesita, en este caso dejaremos los links de descarga más abajo.
   
 Vamos a empezar este código instalando las librerías previamente mencionadas:
-#include <WiFi.h>    
-#include <PubSubClient.h>  
-#include <WiFiClientSecure.h>
- #include <cstring>  
-#include <M5Stack.h>
-#include <DHT.h>
+`#include <WiFi.h>    `
+`#include <PubSubClient.h>  `
+`#include <WiFiClientSecure.h>`
+ `#include <cstring>  `
+`#include <M5Stack.h>`
+`#include <DHT.h>`
 
 Lo próximo en el código será añadir la red wifi y algunas funciones que utilizaremos después:
-const char* ssid = "iPhone 13 Bry";    // nuestro wifi
-const char* password = "laparra12";  //contraseña wifi
-long lastMsg = 0;  
-char msg[50];
-char tmp[50];
-char hmd[50];
-char pha[50];
-int value = 0;
-#define DHT_PIN 22  // pin en el que se conecta el sensor de temperatura.
-DHT dht(DHT_PIN, DHT11);
-const int humsueloPin = 36;  // Puedes cambiarlo según la conexión física y los pines disponibles
-int valHumsuelo;
-float temperatura;
-float humedad;
+`const char* ssid = "iPhone 13 Bry";    // nuestro wifi`
+`const char* password = "laparra12";  //contraseña wifi`
+`long lastMsg = 0;  `
+`char msg[50];`
+`char tmp[50];`
+`char hmd[50];`
+`char pha[50];`
+`int value = 0;`
+`#define DHT_PIN 22  // pin en el que se conecta el sensor de temperatura.`
+`DHT dht(DHT_PIN, DHT11);`
+`const int humsueloPin = 36;  // Puedes cambiarlo según la conexión física y los pines disponibles`
+`int valHumsuelo;`
+`float temperatura;`
+`float humedad;`
 
 Siguiendo con el código ahora toca la parte de declarar la pertinente información para el servidor HiveMQ y la certificación para la utilización:
-const char* mqtt_server = "900b3f397cb946f3906cd7107bd93e1a.s2.eu.hivemq.cloud";
-const int mqtt_port = 8883; // nuestra ip de server.
-const char* mqtt_username = "ASDFG"; // name de usuario
-const char* mqtt_password = "1234567890'Aa";  //contraseña.
+`const char* mqtt_server = "900b3f397cb946f3906cd7107bd93e1a.s2.eu.hivemq.cloud";`
+`const int mqtt_port = 8883; // nuestra ip de server.`
+`const char* mqtt_username = "ASDFG"; // name de usuario`
+`const char* mqtt_password = "1234567890'Aa";  //contraseña.`
 
 
 
@@ -503,139 +472,142 @@ emyPxgcYxn/eR44/KJ4EBs+lVDR3veyJm+kXQ99b21/+jh5Xos1AnX5iItreGCc=
 )EOF";
 
 Después de esto tenemos que añadir el bucle de lectura de los sensores para realizar una calibración de los sensores, este bucle es para el sensor de temperatura y humedad del aire ya que el sensor DHT11 en nuestro caso al menos tarda unas cuantas lecturas en calibrar la temperatura:
-WiFiClientSecure espClient;
-PubSubClient client(espClient);
+`WiFiClientSecure espClient;`
+`PubSubClient client(espClient);`
 
 
-bool sensorCalibrado = false;
-const int numLecturasCalibracion = 65;
-float sumaTemperaturas = 0;
-float sumaHumedad = 0;
-void calibrarSensor() {  
-Serial.println("Calibrando sensores...");
-for (int i = 0; i < numLecturasCalibracion; ++i) {
-sumaTemperaturas += dht.readTemperature();
-sumaHumedad = dht.readHumidity();
-delay(500); // Espera entre lecturas
-}
-  temperatura = sumaTemperaturas / numLecturasCalibracion;
-  humedad = sumaHumedad / numLecturasCalibracion;
-  Serial.print("Temperatura calibrada: ");
-  Serial.println(temperatura);
-  sensorCalibrado = true;
-}
+`bool sensorCalibrado = false;`
+`const int numLecturasCalibracion = 65;`
+`float sumaTemperaturas = 0;`
+`float sumaHumedad = 0;`
+`void calibrarSensor() {  `
+`Serial.println("Calibrando sensores...");`
+`for (int i = 0; i < numLecturasCalibracion; ++i) {`
+`sumaTemperaturas += dht.readTemperature();`
+`sumaHumedad = dht.readHumidity();`
+`delay(500); // Espera entre lecturas`
+`}`
+  `temperatura = sumaTemperaturas / numLecturasCalibracion;`
+  `humedad = sumaHumedad / numLecturasCalibracion;`
+  `Serial.print("Temperatura calibrada: ");`
+  `Serial.println(temperatura);`
+  `sensorCalibrado = true;`
+`}`
 
 Ahora vamos a empezar a añadir diferentes funciones para realizar acciones como la de conectarse a nuestro wifi o realizar un callback:
-void setup_wifi() {
-delay(10);
-Serial.println();
-Serial.print("Connecting to ");
-Serial.println(ssid);
-WiFi.begin(ssid, password);
-while (WiFi.status() != WL_CONNECTED) {
-delay(500);
-Serial.print(".");
-}
-Serial.println("");
-Serial.println("WiFi connected");
-Serial.println("IP address: ");
-Serial.println(WiFi.localIP());
-}
-void callback(char* topic, byte* payload, unsigned int length) {
-Serial.print("Mensaje recibido en el canal: ");
-Serial.println(topic);
-String content = "";
-for (size_t i = 0; i < length; i++) {
-content.concat((char)payload[i]);
-}
-Serial.print(content);
-Serial.println();
-}
-void reconnect() {
-while (!client.connected()) {
-Serial.print("Attempting MQTT connection...");
-if(client.connect("ESP32Client", mqtt_username, mqtt_password)) {
-Serial.println("connected");
+`void setup_wifi() {`
+`delay(10);`
+`Serial.println();`
+`Serial.print("Connecting to ");`
+`Serial.println(ssid);`
+`WiFi.begin(ssid, password);`
+`while (WiFi.status() != WL_CONNECTED) {`
+`delay(500);`
+`Serial.print(".");`
+`}`
+`Serial.println("");`
+`Serial.println("WiFi connected");`
+`Serial.println("IP address: ");`
+`Serial.println(WiFi.localIP());`
+`}`
+`void callback(char* topic, byte* payload, unsigned int length) {`
+`Serial.print("Mensaje recibido en el canal: ");`
+`Serial.println(topic);`
+`String content = "";`
+`for (size_t i = 0; i < length; i++) {`
+`content.concat((char)payload[i]);`
+`}`
+`Serial.print(content);`
+`Serial.println();`
+`}`
+`void reconnect() {`
+`while (!client.connected()) {`
+`Serial.print("Attempting MQTT connection...");`
+`if(client.connect("ESP32Client", mqtt_username, mqtt_password)) {`
+`Serial.println("connected");`
      
-client.publish("HUMEDAD", msg);
-sprintf(msg, "%ld", valHumsuelo);  
+`client.publish("HUMEDAD", msg);`
+`sprintf(msg, "%ld", valHumsuelo);  `
 
 
-dtostrf(temperatura, 4, 1, tmp); // Convierte la temperatura a una cadena con un decimal
-client.publish("TEMPERATURA", tmp); // Publica la temperatura en el tema "TEMPERATURA"
+`dtostrf(temperatura, 4, 1, tmp); // Convierte la temperatura a una cadena con un decimal`
+`client.publish("TEMPERATURA", tmp); // Publica la temperatura en el tema "TEMPERATURA"`
 
 
-dtostrf(humedad, 4, 1, hmd);
-client.publish("HUMEDAD_AIRE", hmd);
+`dtostrf(humedad, 4, 1, hmd);`
+`client.publish("HUMEDAD_AIRE", hmd);`
 
 
-} else {
-Serial.print("failed, rc=");
-Serial.print(client.state());
-Serial.println(" try again in 2 seconds");
-delay(2000);
-}
-}
-}
+`} else {`
+`Serial.print("failed, rc=");`
+`Serial.print(client.state());`
+`Serial.println(" try again in 2 seconds");`
+`delay(2000);`
+`}`
+`}`
+`}`
 
 Llegados a este punto ya vamos a comenzar configurando nuestro void setup:
 void setup() {
-float temperatura = dht.readTemperature();
-float humedad = dht.readHumidity();
-M5.begin();
-pinMode(humsueloPin, INPUT);
-dht.begin();
-M5.Lcd.begin();
-M5.Lcd.fillScreen(BLACK);
-Serial.begin(115200);
-setup_wifi();
-espClient.setCACert(root_ca);
-client.setServer(mqtt_server, mqtt_port);
-client.subscribe("MEZUA");
-client.setCallback(callback);
-}
+`float temperatura = dht.readTemperature();`
+`float humedad = dht.readHumidity();`
+`M5.begin();`
+`pinMode(humsueloPin, INPUT);`
+`dht.begin();`
+`M5.Lcd.begin();`
+`M5.Lcd.fillScreen(BLACK);`
+`Serial.begin(115200);`
+`setup_wifi();`
+`espClient.setCACert(root_ca);`
+`client.setServer(mqtt_server, mqtt_port);`
+`client.subscribe("MEZUA");`
+`client.setCallback(callback);`
+`}`
 
-Ahora vamos a finalizar el codigo con el void loop:
-void loop() {
-if (!sensorCalibrado) {
-calibrarSensor();
-}
-else {
-int sensorValue = analogRead(humsueloPin);
-float temperatura = dht.readTemperature();
-float humedad = dht.readHumidity();
+`Ahora vamos a finalizar el codigo con el void loop:`
+`void loop() {`
+`if (!sensorCalibrado) {`
+`calibrarSensor();`
+`}`
+`else {`
+`int sensorValue = analogRead(humsueloPin);`
+`float temperatura = dht.readTemperature();`
+`float humedad = dht.readHumidity();`
 
 
-valHumsuelo = map(sensorValue, 0, 4096, 0, 100);  // Ajusta estos valores según tu calibración
-Serial.print("Valor del sensor: ");
-Serial.println(sensorValue);
-Serial.print("Humedad del suelo: ");
-Serial.print(valHumsuelo);
-Serial.println(" %");
-delay(1000);  
-client.publish("HUMEDAD", msg);
-sprintf(msg, "%ld", valHumsuelo);  
-dtostrf(temperatura, 4, 1, tmp); // Convierte la temperatura a una cadena con un decimal
-client.publish("TEMPERATURA", tmp); // Publica la temperatura en el tema "TEMPERATURA"
-dtostrf(humedad, 4, 1, hmd);
-client.publish("HUMEDAD_AIRE", hmd);
-if (!client.connected()) {
-reconnect();
-}
-client.loop();
-client.subscribe("MEZUA");
-delay(5000);
-M5.Power.lightSleep(SLEEP_SEC(10));
-M5.Power.reset();
-}
-}
+`valHumsuelo = map(sensorValue, 0, 4096, 0, 100);  // Ajusta estos valores según tu calibración`
+`Serial.print("Valor del sensor: ");`
+`Serial.println(sensorValue);`
+`Serial.print("Humedad del suelo: ");`
+`Serial.print(valHumsuelo);`
+`Serial.println(" %");`
+`delay(1000);  `
+`client.publish("HUMEDAD", msg);`
+`sprintf(msg, "%ld", valHumsuelo);  `
+`dtostrf(temperatura, 4, 1, tmp); // Convierte la temperatura a una cadena con un decimal`
+`client.publish("TEMPERATURA", tmp); // Publica la temperatura en el tema "TEMPERATURA"`
+`dtostrf(humedad, 4, 1, hmd);`
+`client.publish("HUMEDAD_AIRE", hmd);`
+`if (!client.connected()) {`
+`reconnect();`
+`}`
+`client.loop();`
+`client.subscribe("MEZUA");`
+`delay(5000);`
+`M5.Power.lightSleep(SLEEP_SEC(10));`
+`M5.Power.reset();`
+`}`
+`}`
 
 Con todos estos códigos ya juntos y funcionando lo único que nos faltaria es terminar de configurar los 2 sensores que tenemos y realizar el código final con todos los sensores funcionando.
 
+*******************************************************************************
 
 **3.0 Librerías que vamos a necesitar.**
 
 Las librerías son un elemento que nos permite utilizar comandos adicionales a los “tradicionales” para poder configurar diferentes aparatos como pueden ser unos sensores ( como por ejemplo con el DHT11 ) o para poder usar funciones de escritura nuevas con comandos específicos nuevos ( como por ejemplo con el PubSubClient ):
+
+*******************************************************************************
 
 **3.1 CÓMO INSTALAR LIBRERIAS.**
 
@@ -649,61 +621,39 @@ Para poder instalarlas desde internet es muy sencillo, buscaremos la librería q
 La otra forma para poder instalar las librerías sería directamente desde arduino IDE, el problema con esto es que muchas de las librerías que utilizaremos no se encuentran para descargar de forma nativa, por lo tanto, la única forma de poder instalar las librerías será directamente desde internet.
 Para descargar la librería desde arduino IDE lo único que tenemos que hacer es presionar en el icono de las librerías y buscar la que estamos buscando.
 
+*******************************************************************************
 
 **3.2 LINKS DESCARGA LIBRERIAS UTILIZADAS ( 2.5 )**
 
 Aquí vamos a proporcionar todas las librerías utilizadas en el código 2.5 de este documento, con todas estas librerías posteriormente podremos utilizar individualmente todos los códigos desde el 2.1 a 2.5 ya que utilizan las mismas librerías:
 
-Librería WiFi.h:
-https://www.arduinolibraries.info/libraries/wi-fi
-Librería PubSubClient.h:
+**Librería WiFi.h:**
+[https://www.arduinolibraries.info/libraries/wi-fi](https://www.arduinolibraries.info/libraries/wi-fi)
 
-https://www.arduinolibraries.info/libraries/pub-sub-client
+**Librería PubSubClient.h:**
+[https://www.arduinolibraries.info/libraries/pub-sub-client](https://www.arduinolibraries.info/libraries/pub-sub-client)
 
-Libreria WiFiClientSecure.h:
+**Libreria WiFiClientSecure.h:**
+[https://github.com/hugethor/WiFiClientSecure](https://github.com/hugethor/WiFiClientSecure)
 
-https://github.com/hugethor/WiFiClientSecure
-
-Libreria cstring:
-
+**Libreria cstring:**
 Esta librería la descargamos desde el propio arduino IDE.
 
-Librería M5Stack.h:
+**Librería M5Stack.h:**
+[https://github.com/m5stack/M5Stack](https://github.com/m5stack/M5Stack)
 
-https://github.com/m5stack/M5Stack
-
-Librería DHT.h:
+**Librería DHT.h:**
+[https://www.arduino.cc/reference/en/libraries/dht-sensor-library/](https://www.arduino.cc/reference/en/libraries/dht-sensor-library/)
 
 https://www.arduino.cc/reference/en/libraries/dht-sensor-library/
 
-
-
-
-
-
-
-
-
-
-
-
+*******************************************************************************
 
 # **[2] NB IOT]**
 
-2.1)Características del NB IoT
-Algunas de las características del NB-IoT incluyen:
+En estos momentos la conexion con HIVE MQ funciona con WIFI, en breve actualizaremos a NB IOT.
 
-Bajo consumo de energía: para que los dispositivos IoT tengan una duración de batería prolongada.
-Baja velocidad de transmisión de datos: para aplicaciones que no requieren una gran cantidad de datos.
-Mayor alcance de transmisión de datos: para aplicaciones en áreas remotas o con señal débil.
-Bajo coste: al comparar con otras tecnologías de conectividad IoT.
-
-**2.2)¿Para qué sirve el NB IoT?**
-NB-IoT (Narrowband IoT) sirve para conectar dispositivos IoT (Internet de las cosas) a una red móvil de manera eficiente. Esta tecnología de comunicación inalámbrica se enfoca en proporcionar una conectividad de baja velocidad y bajo consumo de energía para dispositivos IoT.
-
-
-*FALTA LA TARJETA NANOSIM PARA EMPEZAR A TESTEAR.
-
+*******************************************************************************
 
 # **[3] RASPBERRY]**
 
@@ -729,6 +679,8 @@ Reloj en tiempo real
 Botón de encendido
 Lo primero que hicimos fue instalar UBUNTU 23.10 en la raspberry, haciendo unos pasos previos.
 
+*******************************************************************************
+
 **3.2) Inicio TUTORIAL**
 
 INSTALACIÓN UBUNTU
@@ -740,7 +692,7 @@ Formatear la SD e instalar el S.O con la herramienta nativa de Raspberry, llamad
 
 En el primer arranque poniendo las credenciales de login del WIFI, actualizamos Ubuntu y pasamos al siguiente paso.
 
-
+*******************************************************************************
 
 # **[4] NODE RED & BROKER MQTT &  HIVE MQ] **
 
@@ -750,6 +702,8 @@ Una vez lista la Raspberry , pasamos a instalar una serie de servicios en ella. 
 **Node Red  **        (Para visualizar y gestionar esta parte de comunicación)
 **Broker MQTT    **(Es el servidor que gestiona los mensajes) 
 **Hive MQ   **          (Plataforma de mensajería basada en el protocolo MQTT)
+
+*******************************************************************************
 
 **4.1) Inicio TUTORIAL**
 
@@ -789,6 +743,7 @@ Este comando iniciará la interfaz web de Node-RED, accesible a través de su na
 
 Después creamos una cuenta en HIVE MQ para crear nuestro servidor del proyecto.
 
+*******************************************************************************
 
 **4.2) INSTALACIÓN BROKER MOSQUITO**
 
@@ -859,10 +814,7 @@ Fichero de configuración de Mosquitto
 Para comprobar que esta okey, y como casi todo en un entorno Linux, tenemos disponible un fichero de configuración que está localizado en **/etc/mosquitto/mosquitto.conf**
 Ese fichero guarda toda la configuración del servidor Broker Mosquitto y podremos ajustar los parámetros a nuestro gusto. 
 
-
-
-
-
+*******************************************************************************
 
 **4.3)HiveMQ**
 
@@ -871,6 +823,8 @@ Es un broker de mensajes que implementa el protocolo MQTT muy usado en aplicacio
 **HiveMQ nos da dos posibilidades : **
 1ª la primera crea un servidor público , y que la información sea pública 
 2ª la otra es que el servidor sea siendo público , pero la información privada , eso lo hacemos creando un usuario y contraseña en la opción “access management” luego  añadimos nuestro usuario en “web client” , nos suscribimos a un topic , el mismo que tiene que estar en código arduino , ya en el node red , en nuestro topic tenemos que ir a seguridad y poner nuestro usuario y contraseña , el mismo que creamos en el access management y web client , con eso ya podemos recibir datos que nos llegue en el M5 STACK y visualizarlo en el nodo red.
+
+*******************************************************************************
 
 **4.4)¿Qué es un bróker de mensajería?**
 
@@ -884,25 +838,32 @@ Existen dos formas básicas de comunicación con un bróker de mensajería:
 **Publicar y suscribir (temas)**
 **Punto a punto (colas)**
 
+*******************************************************************************
 
 **4.5)Publicar y suscribir mensajes**
 En un sistema de mensajería de publicación y suscripción, los productores envían mensajes sobre un tema. En este modelo, el productor se conoce como publicador y el consumidor se conoce como suscriptor. Uno o varios publicadores pueden publicar sobre el mismo tema, y muchos suscriptores pueden recibir un mensaje de uno o varios publicadores. 
 
 Los suscriptores se suscriben a temas y todos los mensajes publicados sobre el tema son recibidos por todos los suscriptores sobre el tema. Este modelo proporciona una entrega simple impulsada por el interés en función de los temas a los que se suscriben las aplicaciones.
 
+*******************************************************************************
+
 **4.6)Comunicación punto a punto**
 Las comunicaciones punto a punto en su forma más simple tienen un productor y un consumidor. Este estilo de mensajería generalmente utiliza una cola para almacenar los mensajes enviados por el productor hasta que el consumidor las reciba. 
 El productor de mensajes envía el mensaje a la cola; el consumidor de mensajes recupera los mensajes de la cola y envía una confirmación de que se recibió el mensaje. 
 
+*******************************************************************************
+
 **4.7)Puertos 1883  y 8880**
 Este contenedor nos mapea dos puertos, el 1883 que es el estándar de MQTT y el que se va a usar para publicar y suscribirse a 'topics' y el puerto 8080 donde HiveMQ provee de un 'dashboard' donde monitorizar el servidor(El user/password don admin/hivemq).
 
-
+*******************************************************************************
 
 # **[5] THINGSBOARD]**
 
 **5.1) ¿Qué es? **
 ThingsBoard es una plataforma de código abierto para el desarrollo de soluciones de Internet de las cosas (IoT). Proporciona herramientas y servicios que permiten la conexión, recopilación, visualización y análisis de datos provenientes de dispositivos IoT. 
+
+*******************************************************************************
 
 **5.2) Características**
 Algunas características clave de Things Board incluyen:
@@ -921,9 +882,11 @@ Almacenamiento y Visualización de Datos: Almacena datos de dispositivos y propo
 
 - **Licencia de Código Abierto:** Things Board se distribuye bajo la licencia de código abierto Apache 2.0, lo que significa que puedes acceder al código fuente, modificarlo y distribuirlo de acuerdo con los términos de esa licencia.
 
-**5.3) Inicio TUTORIAL**
- B R Y A N  empieza aqui
+*******************************************************************************
 
+**5.3) Inicio TUTORIAL**
+
+*******************************************************************************
 
 **[6] PROBLEMAS Y SOLUCIONES]**
 
