@@ -91,6 +91,9 @@ Las librerías que utilizaremos:
 `#include <WiFiClientSecure.h> `
 `#include <cstring> `
 
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/3dbdcb34-9d6f-44dd-a6d0-0c14d9a73382)
+
+
 La parte para conectarnos a HiveMQ y wifi:
 `const char* ssid = "ZYXEL 1";    // nuestro wifi`
 `const char* password = "123456789";  //contraseña wifi`
