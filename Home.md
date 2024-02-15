@@ -288,6 +288,7 @@ En estos momentos la conexion con HIVE MQ funciona con WIFI, en breve actualizar
 *******************************************************************************
 
 # **[3] HIVE MQ]**
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/67fb5e15-0d45-4c26-8491-a78b7898f52c)
 
 **3.1) Inicio TUTORIAL**
 
