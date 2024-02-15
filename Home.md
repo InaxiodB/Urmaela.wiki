@@ -65,19 +65,19 @@ Nosotros, por ejemplo, para utilizar unas librerías específicas para la comuni
 **1.2 SOFTWARE M5STACK Y SENSORES.**
 
 Nuestra forma de hacer el código entero del proyecto fue realizando un código funcional para cada sensor, un código para mandar a dormir el M5STACK, un código para la conexión wifi y un código para el PubSubClient.
-El primer código que hicimos fue el de wifi, este código consiste en realizar una conexión entre nuestro dispositivo y la red wifi, una vez realizada la conexión wifi el código hace que el M5STACK dotado con wifi se conecte a la web de HiveMQ iniciando sesion con un usuario. 
+El primer código que hicimos fue el de wifi, este código consiste en realizar una conexión entre nuestro dispositivo y la red wifi, una vez realizada la conexión wifi el código hace que el M5STACK dotado con wifi se conecte a la web de HiveMQ iniciando sesión con un usuario. 
 
 Una vez nos llegaron los sensores, comenzamos realizando el código del sensor de humedad, este sensor consiste en dos patas metálicas que se colocan bajo tierra para calcular la humedad del terreno. No utiliza ninguna librería y no resulta difícil encontrar en internet información de este tipo de sensor.
 
 El próximo sensor que pusimos en marcha fue el de temperatura y humedad del aire, este sensor si que utiliza una librería llamada <DHT.h> y es un poco más complicado de encontrar información en caso de utilizar un M5STACK. Tiene una programación sencilla utilizando la librería.
 
-Teniendo los 2 sensores funcionales decidimos comenzar a programar el codigo para mandar a dormir (sleep) el M5STACK, fue sencillo ya que en el propio arduino tras instalar librerias de M5STACK tendras un codigo de ejemplo que precisamente realiza la función de mandar a dormir el dispositivo y volver a encender tras pulsar un botón, nosotros tuvimos que cambiar el código para que el propio M5STACK vuelva a encender sin tocar botones pasado un tiempo x. 
+Teniendo los 2 sensores funcionales decidimos comenzar a programar el código para mandar a dormir (sleep) el M5STACK, fue sencillo ya que en el propio Arduino tras instalar librerías de M5STACK tendrás un código de ejemplo que precisamente realiza la función de mandar a dormir el dispositivo y volver a encender tras pulsar un botón, nosotros tuvimos que cambiar el código para que el propio M5STACK vuelva a encender sin tocar botones pasado un tiempo x. 
 
 
 Estando en este punto en lo que realizamos el código del sensor de ph decidimos unir todos los códigos que ya teníamos en uno solo y comprobar si funcionaba todo junto. 
-Todo funcionó correctamente, con el código que realizamos el M5STACK encendia solo, calibraba sus sensores, se conectaba a internet y posteriormente tras realizar una lectura de sensores mandaba la información a HiveMQ y se va a dormir, pasados 30 segundos vuelve a encenderse y a realizar el mismo proceso.
+Todo funcionó correctamente, con el código que realizamos el M5STACK encendía solo, calibraba sus sensores, se conectaba a internet y posteriormente tras realizar una lectura de sensores mandaba la información a HiveMQ y se va a dormir, pasados 30 segundos vuelve a encenderse y a realizar el mismo proceso.
 
-El código del sensor de pH que utilizamos fue el código de ejemplo que nos daba el fabricante para arduino, lo único que hicimos fue adaptarlo a nuestro M5STACK.
+El código del sensor de pH que utilizamos fue el código de ejemplo que nos daba el fabricante para Arduino, lo único que hicimos fue adaptarlo a nuestro M5STACK.
 
 *******************************************************************************
 
@@ -402,6 +402,8 @@ Ese fichero guarda toda la configuración del servidor Broker Mosquitto y podrem
 *******************************************************************************
 
 **3.3)HiveMQ**
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/a41f009f-f2d6-4639-9c8b-e0122921148d)
+
 
 Es un broker de mensajes que implementa el protocolo MQTT muy usado en aplicaciones de Internet Of Things(IoT). 
 
