@@ -10,12 +10,12 @@ Ruta Proyecto
 
 Componentes Hardware & Software :
 
-HARDWARE
+**HARDWARE**
 Kit M5 Stack básico
 Raspberry pi 5 
 Sensor de Temperatura 
 Sensor de Ph 
-SOFTWARE
+**SOFTWARE**
 Node-red
 HiveMq
 Things Board
@@ -80,10 +80,10 @@ El código del sensor de pH que utilizamos fue el código de ejemplo que nos dab
 Este código nos permite poner nuestros datos para conectarnos a internet y a hiveMQ, el código también realiza el mandar mensajes y el recibir mensajes que se pueden ver en el monitor serie (como mensajes el código mandara números aleatorios de prueba ).
 
 Las librerías que utilizaremos:
-#include <WiFi.h>    
-#include <PubSubClient.h>   
-#include <WiFiClientSecure.h> 
-#include <cstring> 
+`#include <WiFi.h>    `
+`#include <PubSubClient.h>   `
+`#include <WiFiClientSecure.h> `
+`#include <cstring> `
 
 La parte para conectarnos a HiveMQ y wifi:
 const char* ssid = "ZYXEL 1";    // nuestro wifi
