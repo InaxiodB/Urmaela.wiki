@@ -4,8 +4,8 @@ Ruta Proyecto
 
 **1 ] M5STACK  **
 **2 ] NB IOT**
-**3 ] Raspberry pi 5**
-**4 ] Node Red & Hive MQ**
+**3 ] Hive MQ
+**4 ] Node Red 
 **5] THINGSBOARD**
 
 Componentes Hardware & Software :
@@ -287,7 +287,234 @@ En estos momentos la conexion con HIVE MQ funciona con WIFI, en breve actualizar
 
 *******************************************************************************
 
-# **[3] RASPBERRY]**
+# **[3] HIVE MQ]**
+
+**3.1) Inicio TUTORIAL**
+
+**3.1) INSTALACIÓN NODE RED**
+
+¿ Qué es y para qué sirve ?
+
+Node-RED es una herramienta visual de programación de código abierto que facilita la creación de flujos de trabajo (flows) para la automatización de tareas y el intercambio de datos entre diferentes servicios y dispositivos. Aquí tienes una explicación sencillo.
+
+
+**Cómo instalar y configurar Node-RED en Ubuntu 20.04**
+
+
+**Paso 1: Actualizar el sistema**
+Antes de comenzar, es una buena idea actualizar su sistema. Abra una terminal y escriba el siguiente comando:
+
+sudo apt update && sudo apt upgrade
+
+**Paso 2: Instalar Node.jsa**
+Node-RED requiere Node.js para funcionar. Escriba el siguiente comando para instalar Node.js:
+sudo apt install nodejs
+Verifique la versión de Node.js instalada con el comando:
+node -v
+
+**Paso 3: Instalar Node-RED**
+Una vez que Node.js está instalado, puede instalar Node-RED usando el comando Node Package Manager (NPM). Escribe el siguiente comando:
+
+sudo npm install -g --unsafe-perm node-red
+Este comando instalará Node-RED globalmente y le permitirá acceder a él desde cualquier parte del sistema.
+
+
+
+**Paso 4: Inicie Node-RED**
+Para iniciar Node-RED, escriba el comando:
+node-red
+Este comando iniciará la interfaz web de Node-RED, accesible a través de su navegador en http://localhost:1880/.
+
+Después creamos una cuenta en HIVE MQ para crear nuestro servidor del proyecto.
+
+*******************************************************************************
+
+**3.2) INSTALACIÓN BROKER MOSQUITO**
+
+El protocolo MQTT (también conocido como "Mosquitto") es un protocolo de mensajería ligero y eficiente diseñado para la comunicación entre dispositivos en redes con ancho de banda limitado o conexiones inestables.
+
+**Protocolo de Comunicación:**
+MQTT es un protocolo de comunicación que permite que diferentes dispositivos se envíen mensajes entre sí de manera eficiente y rápida.
+Modelo Cliente-Servidor:
+Utiliza un modelo cliente-servidor donde los dispositivos pueden ser tanto productores como consumidores de mensajes. Hay un componente central llamado "broker MQTT" que facilita la comunicación entre los dispositivos.
+
+**Publicar y Suscribir:**
+La característica principal de MQTT es el modelo de "publicar" y "suscribir". Un dispositivo puede "publicar" mensajes en un "tema" específico, y otros dispositivos pueden suscribirse a ese tema para recibir esos mensajes.
+Topicos (Temas):
+Los "temas" son como canales de comunicación. Los dispositivos se conectan a un tema específico para enviar o recibir mensajes. Los mensajes se envían a un tema y cualquier dispositivo que esté suscrito a ese tema recibe el mensaje.
+
+
+
+
+
+Esquema básico de un sistema MQTT (créditos: IBM)
+
+
+
+
+
+
+
+
+**Cómo instalar y configurar Broker  Mosquitto**
+
+Como en nuestro caso lo que queremos es instalar Mosquitto MQTT en nuestra Raspberry Pi, abrimos una consola y primero nos aseguramos de que tenemos todos los paquetes actualizados.
+**sudo apt update**
+**sudo apt upgrade**
+
+Un vez hecho esto, pasamos a instalar Mosquitto
+**sudo apt-get install mosquitto mosquitto-clients**
+
+Aquí se descargan los paquetes y dependencias necesarias y ya lo tendremos instalado. Ahora veamos cómo podemos probar su correcto funcionamiento antes de entrar de lleno con Node-Red.
+
+**Cómo probar Mosquitto MQTT**
+
+Lo primero que vamos a hacer es abrir dos consolas SSH al mismo tiempo y que estén ambas logeadas en nuestro servidor de Raspberry Pi. 
+Esto es por que necesitamos similar por un lado un dispositivo que publica datos y otro dispositivos que se suscriben a esos datos.
+El broker Mosquitto proporciona dos herramientas para eso llamadas mosquitto_pub y mosquitto _sub que usaremos precisamente para eso.
+El la primera consola inicializamos un suscriptor, que escuchará los mensajes publicados en un topic:
+**mosquitto sub -d -h localhost -p 1883 -t "casa/prueba"**
+
+
+Lo parámetro necesarios son muy simples:
+-d: Activa los mensaje de depuración (muy útil mientras probamos cosas)
+-h localhost: Especifica dónde está el servidor broker. Si no se indica, por defecto es localhost
+- 1883: Puerto de conexión. Por defecto es 1883
+- t "casa/prueba": El Topic a donde nos suscribimos
+
+El topic es la parte más fundamental y no es necesario darla de alta en ningún sitio. Solamente indicarla. Si no existe, o más bien si nadie publica en ella, lo peor que puede pasar es que el suscriptor nunca recibirá mensajes de nadie.
+Es muy recomendable organizar los topics en forma de árbol, especialmente si vas a tener muchos dispositivos ya que de esa forma quedará todo mucho más claro.
+
+Cualquier cliente que se suscriba a este topic recibirá los valores de temperatura de todas las habitaciones. Como ves, si organizas bien tu árbol de topics, es mucho más sencillo hacer cosas así.
+
+Ahora volvamos a nuestro ejemplo y en la segunda consola, vamos a crear o "publicar" un mensaje a nuestro topic "casa/prueba" y lo hacemos usando el comando mosquitto _pub:
+**mosquitto_pub -d -h localhost -p 1883 -t "casa/prueba" -m "Esto es un mensaje de prueba!"**
+
+Los parámetros utilizados son básicamente los mismos que ya hemos visto con mosquitto _sub, salvo que ahora tenemos uno más:
+-m "mensaje": Define el mensaje a enviar
+Con esto se enviará el mensaje al broker y a su vez lo recibirán todos los dispositivos suscritos al topic, como la primera consola que dejaste abierta antes y lo mostrará tal que así:
+
+Fichero de configuración de Mosquitto
+Para comprobar que esta okey, y como casi todo en un entorno Linux, tenemos disponible un fichero de configuración que está localizado en **/etc/mosquitto/mosquitto.conf**
+Ese fichero guarda toda la configuración del servidor Broker Mosquitto y podremos ajustar los parámetros a nuestro gusto. 
+
+*******************************************************************************
+
+**3.3)HiveMQ**
+
+Es un broker de mensajes que implementa el protocolo MQTT muy usado en aplicaciones de Internet Of Things(IoT). 
+
+**HiveMQ nos da dos posibilidades : **
+1ª la primera crea un servidor público , y que la información sea pública 
+2ª la otra es que el servidor sea siendo público , pero la información privada , eso lo hacemos creando un usuario y contraseña en la opción “access management” luego  añadimos nuestro usuario en “web client” , nos suscribimos a un topic , el mismo que tiene que estar en código arduino , ya en el node red , en nuestro topic tenemos que ir a seguridad y poner nuestro usuario y contraseña , el mismo que creamos en el access management y web client , con eso ya podemos recibir datos que nos llegue en el M5 STACK y visualizarlo en el nodo red.
+
+*******************************************************************************
+
+**3.4)¿Qué es un bróker de mensajería?**
+
+Con un bróker de mensajería, la aplicación fuente (productor) envía un mensaje a un proceso del servidor que podrá proporcionar clasificación de datos, ruteo, traducción de mensajes, persistencia y entrega a todos los respectivos destinatarios (consumidores).
+
+El bróker de mensajería generalmente proporciona todo el manejo del estado y el seguimiento de los clientes, de modo que las aplicaciones individuales no requieren asumir esta responsabilidad, y la complejidad de la entrega de mensajes está integrada en el propio bróker de mensajería.
+
+
+Existen dos formas básicas de comunicación con un bróker de mensajería:
+
+**Publicar y suscribir (temas)**
+**Punto a punto (colas)**
+
+*******************************************************************************
+
+**3.5)Publicar y suscribir mensajes**
+En un sistema de mensajería de publicación y suscripción, los productores envían mensajes sobre un tema. En este modelo, el productor se conoce como publicador y el consumidor se conoce como suscriptor. Uno o varios publicadores pueden publicar sobre el mismo tema, y muchos suscriptores pueden recibir un mensaje de uno o varios publicadores. 
+
+Los suscriptores se suscriben a temas y todos los mensajes publicados sobre el tema son recibidos por todos los suscriptores sobre el tema. Este modelo proporciona una entrega simple impulsada por el interés en función de los temas a los que se suscriben las aplicaciones.
+
+*******************************************************************************
+
+**3.6)Comunicación punto a punto**
+Las comunicaciones punto a punto en su forma más simple tienen un productor y un consumidor. Este estilo de mensajería generalmente utiliza una cola para almacenar los mensajes enviados por el productor hasta que el consumidor las reciba. 
+El productor de mensajes envía el mensaje a la cola; el consumidor de mensajes recupera los mensajes de la cola y envía una confirmación de que se recibió el mensaje. 
+
+*******************************************************************************
+
+**3.7)Puertos 1883  y 8880**
+Este contenedor nos mapea dos puertos, el 1883 que es el estándar de MQTT y el que se va a usar para publicar y suscribirse a 'topics' y el puerto 8080 donde HiveMQ provee de un 'dashboard' donde monitorizar el servidor(El user/password don admin/hivemq).
+*******************************************************************************
+
+# **[4] NODE RED & RASPBERRY]**
+
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/47f04cfd-47b3-43f9-b159-c0037161882a)
+
+
+La Raspberry Pi 5 es una nueva versión que ofrece un rendimiento y conectividad mejorados en comparación con sus predecesoras. Es una excelente alternativa para proyectos que requieren de mayor potencia gráfica, así como de procesamiento y almacenamiento.
+
+**3.1)Características técnicas de la Raspberry Pi 5**
+
+CPU Arm Cortex-A76 de 64 bits y cuatro núcleos a 2.4 GHz
+GPU VideoCore VII, compatible con OpenGL ES 3.1, Vulkan 1.2
+Salida de pantalla HDMI dual 4Kp60
+Decodificador HEVC 4Kp60
+WiFi 802.11ac de doble banda
+Bluetooth 5.0 y Bluetooth de bajo consumo (BLE)
+Interfaz de tarjeta microSD de alta velocidad compatible con el modo SDR104
+2 puertos USB 3.0, que admiten funcionamiento simultáneo de 5 Gbps
+2 puertos USB 2.0
+Gigabit Ethernet, con soporte PoE+ (requiere PoE+ HAT separado)
+Transceptores de pantalla/cámara MIPI de 2 × 4
+Interfaz PCIe 2.0 x1 para periféricos rápidos
+Conector GPIO estándar de 40 pines Raspberry Pi
+Reloj en tiempo real
+Botón de encendido
+Lo primero que hicimos fue instalar UBUNTU 23.10 en la raspberry, haciendo unos pasos previos.
+
+*******************************************************************************
+
+**3.2) Inicio TUTORIAL**
+
+INSTALACIÓN UBUNTU
+
+Formatear la SD e instalar el S.O con la herramienta nativa de Raspberry, llamada  [Raspberry PI IMAGER](https://www.raspberrypi.com/software/)
+
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/92d54772-9076-4099-8e19-3eb9ec194996)
+
+En el primer arranque poniendo las credenciales de login del WIFI, actualizamos Ubuntu y pasamos al siguiente paso.
+
+![image](https://github.com/InaxiodB/Urmaela/assets/159003695/c5d2ca8b-ccc8-43b0-aa59-07b67aa72761)
+
+
+La Raspberry Pi 5 es una nueva versión que ofrece un rendimiento y conectividad mejorados en comparación con sus predecesoras. Es una excelente alternativa para proyectos que requieren de mayor potencia gráfica, así como de procesamiento y almacenamiento.
+
+**3.1)Características técnicas de la Raspberry Pi 5**
+CPU Arm Cortex-A76 de 64 bits y cuatro núcleos a 2.4 GHz
+GPU VideoCore VII, compatible con OpenGL ES 3.1, Vulkan 1.2
+Salida de pantalla HDMI dual 4Kp60
+Decodificador HEVC 4Kp60
+WiFi 802.11ac de doble banda
+Bluetooth 5.0 y Bluetooth de bajo consumo (BLE)
+Interfaz de tarjeta microSD de alta velocidad compatible con el modo SDR104
+2 puertos USB 3.0, que admiten funcionamiento simultáneo de 5 Gbps
+2 puertos USB 2.0
+Gigabit Ethernet, con soporte PoE+ (requiere PoE+ HAT separado)
+Transceptores de pantalla/cámara MIPI de 2 × 4
+Interfaz PCIe 2.0 x1 para periféricos rápidos
+Conector GPIO estándar de 40 pines Raspberry Pi
+Reloj en tiempo real
+Botón de encendido
+Lo primero que hicimos fue instalar UBUNTU 23.10 en la raspberry, haciendo unos pasos previos.
+
+*******************************************************************************
+
+**3.2) Inicio TUTORIAL**
+
+INSTALACIÓN UBUNTU
+
+Formatear la SD e instalar el S.O con la herramienta nativa de Raspberry, llamada [Raspberry Pi IMAGER](https://www.raspberrypi.com/software/).
+
+
+
+
+En el primer arranque poniendo las credenciales de login del WIFI, actualizamos Ubuntu y pasamos al siguiente paso.
+RASPBERRY]**
 
 ![](https://drive.google.com/file/d/1UXL4TDReaSRQfXhOxD1KjaOJSBvK6q6U/view?usp=drive_link)
 
@@ -323,10 +550,42 @@ Formatear la SD e instalar el S.O con la herramienta nativa de Raspberry, llamad
 
 
 En el primer arranque poniendo las credenciales de login del WIFI, actualizamos Ubuntu y pasamos al siguiente paso.
+RASPBERRY]**
+
+![](https://drive.google.com/file/d/1UXL4TDReaSRQfXhOxD1KjaOJSBvK6q6U/view?usp=drive_link)
+
+La Raspberry Pi 5 es una nueva versión que ofrece un rendimiento y conectividad mejorados en comparación con sus predecesoras. Es una excelente alternativa para proyectos que requieren de mayor potencia gráfica, así como de procesamiento y almacenamiento.
+
+**3.1)Características técnicas de la Raspberry Pi 5**
+CPU Arm Cortex-A76 de 64 bits y cuatro núcleos a 2.4 GHz
+GPU VideoCore VII, compatible con OpenGL ES 3.1, Vulkan 1.2
+Salida de pantalla HDMI dual 4Kp60
+Decodificador HEVC 4Kp60
+WiFi 802.11ac de doble banda
+Bluetooth 5.0 y Bluetooth de bajo consumo (BLE)
+Interfaz de tarjeta microSD de alta velocidad compatible con el modo SDR104
+2 puertos USB 3.0, que admiten funcionamiento simultáneo de 5 Gbps
+2 puertos USB 2.0
+Gigabit Ethernet, con soporte PoE+ (requiere PoE+ HAT separado)
+Transceptores de pantalla/cámara MIPI de 2 × 4
+Interfaz PCIe 2.0 x1 para periféricos rápidos
+Conector GPIO estándar de 40 pines Raspberry Pi
+Reloj en tiempo real
+Botón de encendido
+Lo primero que hicimos fue instalar UBUNTU 23.10 en la raspberry, haciendo unos pasos previos.
 
 *******************************************************************************
 
-# **[4] NODE RED & BROKER MQTT &  HIVE MQ] **
+**3.2) Inicio TUTORIAL**
+
+INSTALACIÓN UBUNTU
+
+Formatear la SD e instalar el S.O con la herramienta nativa de Raspberry, llamada [Raspberry Pi IMAGER](https://www.raspberrypi.com/software/).
+
+
+
+
+En el primer arranque poniendo las credenciales de login del WIFI, actualizamos Ubuntu y pasamos al siguiente paso.
 
 
 Una vez lista la Raspberry , pasamos a instalar una serie de servicios en ella. En primer lugar NODE RED, después instalaremos el Broker MQTT, y por último crearemos e implementaremos HIVE MQ que hará la función de Servidor.
@@ -487,6 +746,44 @@ El productor de mensajes envía el mensaje a la cola; el consumidor de mensajes 
 
 **4.7)Puertos 1883  y 8880**
 Este contenedor nos mapea dos puertos, el 1883 que es el estándar de MQTT y el que se va a usar para publicar y suscribirse a 'topics' y el puerto 8080 donde HiveMQ provee de un 'dashboard' donde monitorizar el servidor(El user/password don admin/hivemq).
+
+RASPBERRY]**
+
+![](https://drive.google.com/file/d/1UXL4TDReaSRQfXhOxD1KjaOJSBvK6q6U/view?usp=drive_link)
+
+La Raspberry Pi 5 es una nueva versión que ofrece un rendimiento y conectividad mejorados en comparación con sus predecesoras. Es una excelente alternativa para proyectos que requieren de mayor potencia gráfica, así como de procesamiento y almacenamiento.
+
+**3.1)Características técnicas de la Raspberry Pi 5**
+CPU Arm Cortex-A76 de 64 bits y cuatro núcleos a 2.4 GHz
+GPU VideoCore VII, compatible con OpenGL ES 3.1, Vulkan 1.2
+Salida de pantalla HDMI dual 4Kp60
+Decodificador HEVC 4Kp60
+WiFi 802.11ac de doble banda
+Bluetooth 5.0 y Bluetooth de bajo consumo (BLE)
+Interfaz de tarjeta microSD de alta velocidad compatible con el modo SDR104
+2 puertos USB 3.0, que admiten funcionamiento simultáneo de 5 Gbps
+2 puertos USB 2.0
+Gigabit Ethernet, con soporte PoE+ (requiere PoE+ HAT separado)
+Transceptores de pantalla/cámara MIPI de 2 × 4
+Interfaz PCIe 2.0 x1 para periféricos rápidos
+Conector GPIO estándar de 40 pines Raspberry Pi
+Reloj en tiempo real
+Botón de encendido
+Lo primero que hicimos fue instalar UBUNTU 23.10 en la raspberry, haciendo unos pasos previos.
+
+*******************************************************************************
+
+**3.2) Inicio TUTORIAL**
+
+INSTALACIÓN UBUNTU
+
+Formatear la SD e instalar el S.O con la herramienta nativa de Raspberry, llamada [Raspberry Pi IMAGER](https://www.raspberrypi.com/software/).
+
+
+
+
+En el primer arranque poniendo las credenciales de login del WIFI, actualizamos Ubuntu y pasamos al siguiente paso.
+
 
 *******************************************************************************
 
